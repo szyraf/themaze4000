@@ -67,7 +67,7 @@ class Game {
         this.scene.add(this.walls);
         this.render();
     }
-    
+
     onKeyDown = (event) => {
         switch (event.code) {
             case "ArrowUp":
@@ -118,6 +118,9 @@ class Game {
             case "ArrowRight":
             case "KeyD":
                 this.moveRight = false;
+                break;
+            case 'Space':
+                this.isSpace = false;
                 break;
         }
         if (event.shiftKey == false) {
