@@ -60,12 +60,14 @@ class Game {
         this.scene.add(this.board.floor);
         this.init();
     }
+
     async init() {
         let loader = new THREE.ObjectLoader();
         this.walls = await loader.loadAsync("./scene.json");
         this.scene.add(this.walls);
         this.render();
     }
+    
     onKeyDown = (event) => {
         switch (event.code) {
             case "ArrowUp":
@@ -144,6 +146,7 @@ class Game {
 
         return box1.intersectsBox(box2);
     };
+    
     async getJSON(url) {
         return fetch(url)
             .then((response) => response.json())
@@ -151,8 +154,8 @@ class Game {
                 return responseJson;
             });
     }
+
     isOnObject() {
-        console.log();
         for (let i = 0; i < this.walls.children.length; i++) {
             if (this.detectCollisionCubes(this.player, this.walls.children[i])) return true;
         }
@@ -199,13 +202,10 @@ class Game {
             this.player.rotation.y = this.controls.getDirection()._y;
 
             // this.raycaster.ray.origin.copy(this.player.position);
-
             // const intersections = this.raycaster.intersectObjects(this.objects, false);
-
             //if (intersections.length > 0) console.log(intersections[0]);
-            const onObject = this.isOnObject();
 
-            if (onObject === true) {
+            if (this.isOnObject() === true) {
                 this.controls.moveRight(this.velocity.x * delta);
                 this.controls.moveForward(this.velocity.z * delta);
                 this.player.position.x = this.controls.getObject().position.x;
@@ -228,7 +228,8 @@ class Game {
                         this.camera.position.z = oldZ;
                     }
                 }
-            } else {
+            } 
+            else {
                 this.oldYAngle = this.controls.getDirection()._y;
             }
 
