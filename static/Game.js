@@ -1,0 +1,253 @@
+import Playground from "./Playground.js";
+import PointerLockControls from "./PointerLockControls.js";
+class Game {
+    constructor() {
+        this.player;
+        this.box;
+
+        this.objects = [];
+        this.collidableMesh = [];
+
+        this.moveForward = false;
+        this.moveBackward = false;
+        this.moveLeft = false;
+        this.moveRight = false;
+        this.isSpace = false;
+        this.canJump = false;
+        this.sprint = 1;
+        this.oldYAngle;
+
+        this.prevTime = performance.now();
+        this.velocity = new THREE.Vector3();
+        this.direction = new THREE.Vector3();
+        this.vertex = new THREE.Vector3();
+
+        this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
+        this.camera.position.y = 10;
+
+        this.scene = new THREE.Scene();
+
+        this.controls = new PointerLockControls(this.camera, document.body);
+
+        this.scene.add(this.controls.getObject());
+
+        document.addEventListener("keydown", this.onKeyDown);
+        document.addEventListener("keyup", this.onKeyUp);
+
+        this.raycaster = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, 1, 0), -3.5, 10);
+
+        this.boxMaterial = new THREE.MeshBasicMaterial({
+            specular: 0xffffff,
+            flatShading: true,
+            vertexColors: true,
+        });
+
+        this.boxGeomeplayer = new THREE.CylinderGeometry(3.5, 3.5, 7, 100);
+        this.player = new THREE.Mesh(this.boxGeomeplayer, this.boxMaterial);
+        this.player.position.set(-40, 0, -50);
+
+        this.scene.add(this.player);
+
+        this.renderer = new THREE.WebGLRenderer({ antialias: true });
+        this.renderer.setPixelRatio(window.devicePixelRatio);
+        this.renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(this.renderer.domElement);
+
+        window.addEventListener("resize", this.onWindowResize);
+
+        this.board = new Playground();
+        this.scene.add(this.board.Object3d);
+        this.scene.add(this.board.floor);
+        this.init();
+    }
+    async init() {
+        let loader = new THREE.ObjectLoader();
+        this.walls = await loader.loadAsync("./scene.json");
+        this.scene.add(this.walls);
+        this.render();
+    }
+    onKeyDown = (event) => {
+        switch (event.code) {
+            case "ArrowUp":
+            case "KeyW":
+                this.moveForward = true;
+                break;
+
+            case "ArrowLeft":
+            case "KeyA":
+                this.moveLeft = true;
+                break;
+
+            case "ArrowDown":
+            case "KeyS":
+                this.moveBackward = true;
+                break;
+
+            case "ArrowRight":
+            case "KeyD":
+                this.moveRight = true;
+                break;
+            case "Space":
+                if (this.canJump === true) this.velocity.y = 120;
+                this.canJump = false;
+                break;
+        }
+        if (event.shiftKey == true) {
+            this.sprint = 1.5;
+        }
+    };
+
+    onKeyUp = (event) => {
+        switch (event.code) {
+            case "ArrowUp":
+            case "KeyW":
+                this.moveForward = false;
+                break;
+
+            case "ArrowLeft":
+            case "KeyA":
+                this.moveLeft = false;
+                break;
+
+            case "ArrowDown":
+            case "KeyS":
+                this.moveBackward = false;
+                break;
+
+            case "ArrowRight":
+            case "KeyD":
+                this.moveRight = false;
+                break;
+        }
+        if (event.shiftKey == false) {
+            this.sprint = 1;
+        }
+    };
+
+    onWindowResize = () => {
+        this.camera.aspect = window.innerWidth / window.innerHeight;
+        this.camera.updateProjectionMatrix();
+
+        this.renderer.setSize(window.innerWidth, window.innerHeight);
+    };
+
+    detectCollisionCubes = (object1, object2) => {
+        object1.geometry.computeBoundingBox(); //not needed if its already calculated
+        object2.geometry.computeBoundingBox();
+        object1.updateMatrixWorld();
+        object2.updateMatrixWorld();
+
+        var box1 = object1.geometry.boundingBox.clone();
+        box1.applyMatrix4(object1.matrixWorld);
+
+        var box2 = object2.geometry.boundingBox.clone();
+        box2.applyMatrix4(object2.matrixWorld);
+
+        return box1.intersectsBox(box2);
+    };
+    async getJSON(url) {
+        return fetch(url)
+            .then((response) => response.json())
+            .then((responseJson) => {
+                return responseJson;
+            });
+    }
+    isOnObject() {
+        console.log();
+        for (let i = 0; i < this.walls.children.length; i++) {
+            if (this.detectCollisionCubes(this.player, this.walls.children[i])) return true;
+        }
+        return false;
+    }
+
+    render = () => {
+        requestAnimationFrame(this.render);
+
+        const time = performance.now();
+
+        if (this.controls.isLocked === true) {
+            if (this.isSpace == true) {
+                if (this.canJump === true) this.velocity.y = 120;
+                this.canJump = false;
+            }
+            const deltaNoSprint = (time - this.prevTime) / 1000;
+            const delta = deltaNoSprint * this.sprint;
+
+            this.velocity.x -= this.velocity.x * 7.5 * delta;
+            this.velocity.z -= this.velocity.z * 7.5 * delta;
+
+            this.velocity.y -= 9.8 * 40.0 * deltaNoSprint; // 100.0 = mass
+
+            this.direction.z = Number(this.moveForward) - Number(this.moveBackward);
+            this.direction.x = Number(this.moveRight) - Number(this.moveLeft);
+            this.direction.normalize(); // this ensures consistent movements in all directions
+
+            if (this.moveForward || this.moveBackward) this.velocity.z -= this.direction.z * 400.0 * delta;
+            if (this.moveLeft || this.moveRight) this.velocity.x -= this.direction.x * 400.0 * delta;
+
+            let oldX = this.player.position.x;
+            let oldZ = this.player.position.z;
+
+            this.controls.moveRight(-this.velocity.x * delta);
+            this.controls.moveForward(-this.velocity.z * delta);
+
+            this.player.position.x = this.controls.getObject().position.x;
+            this.player.position.z = this.controls.getObject().position.z;
+
+            let newX = this.player.position.x;
+            let newZ = this.player.position.z;
+
+            this.player.rotation.y = this.controls.getDirection()._y;
+
+            // this.raycaster.ray.origin.copy(this.player.position);
+
+            // const intersections = this.raycaster.intersectObjects(this.objects, false);
+
+            //if (intersections.length > 0) console.log(intersections[0]);
+            const onObject = this.isOnObject();
+
+            if (onObject === true) {
+                this.controls.moveRight(this.velocity.x * delta);
+                this.controls.moveForward(this.velocity.z * delta);
+                this.player.position.x = this.controls.getObject().position.x;
+                this.player.position.z = this.controls.getObject().position.z;
+
+                this.player.rotation.y = this.oldYAngle;
+                this.player.position.x = newX;
+                this.camera.position.x = newX;
+                this.player.position.z = oldZ;
+                this.camera.position.z = oldZ;
+                if (this.isOnObject()) {
+                    this.player.position.x = oldX;
+                    this.camera.position.x = oldX;
+                    this.player.position.z = newZ;
+                    this.camera.position.z = newZ;
+                    if (this.isOnObject()) {
+                        this.player.position.x = oldX;
+                        this.camera.position.z = oldX;
+                        this.player.position.z = oldZ;
+                        this.camera.position.z = oldZ;
+                    }
+                }
+            } else {
+                this.oldYAngle = this.controls.getDirection()._y;
+            }
+
+            this.controls.getObject().position.y += this.velocity.y * deltaNoSprint; // new behavior
+            this.player.position.y = this.controls.getObject().position.y - 10;
+
+            if (this.player.position.y < 0) {
+                this.player.position.y = 0;
+                this.velocity.y = 0;
+                this.controls.getObject().position.y = 10;
+
+                this.canJump = true;
+            }
+        }
+
+        this.prevTime = time;
+
+        this.renderer.render(this.scene, this.camera);
+    };
+}
+export default Game;
