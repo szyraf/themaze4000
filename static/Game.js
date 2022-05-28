@@ -88,8 +88,7 @@ class Game {
                 this.moveRight = true;
                 break;
             case "Space":
-                if (this.canJump === true) this.velocity.y = 120;
-                this.canJump = false;
+                this.isSpace = true;
                 break;
         }
         if (event.shiftKey == true) {
