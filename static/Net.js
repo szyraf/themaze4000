@@ -1,0 +1,23 @@
+import Ui from "./Ui.js";
+class Net {
+    constructor(socket, game) {
+        this.socket = socket;
+        this.socket.on("logged", function (msg) {
+            Ui.killModal();
+            game.logged(msg);
+        });
+        this.socket.on("cantLog", function (msg) {
+            Ui.cantLog();
+        });
+        this.socket.on("moveScnd", function (position) {
+            game.moveScnd(position);
+        });
+    }
+    login(username) {
+        this.socket.emit("login", username);
+    }
+    reset() {
+        this.socket.emit("reset");
+    }
+}
+export default Net;

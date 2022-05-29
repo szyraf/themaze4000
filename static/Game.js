@@ -1,10 +1,10 @@
 import Playground from "./Playground.js";
 import PointerLockControls from "./PointerLockControls.js";
 class Game {
-    constructor() {
+    constructor(socket) {
         this.player;
         this.box;
-
+        this.socket = socket;
         this.objects = [];
         this.collidableMesh = [];
 
@@ -43,10 +43,14 @@ class Game {
         });
 
         this.boxGeomeplayer = new THREE.CylinderGeometry(3.5, 3.5, 7, 100);
+
         this.player = new THREE.Mesh(this.boxGeomeplayer, this.boxMaterial);
-        this.player.position.set(-40, 0, -50);
 
         this.scene.add(this.player);
+
+        this.secondPlayer = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20).toNonIndexed(), this.boxMaterial);
+
+        this.scene.add(this.secondPlayer);
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true });
         this.renderer.setPixelRatio(window.devicePixelRatio);
@@ -119,7 +123,7 @@ class Game {
             case "KeyD":
                 this.moveRight = false;
                 break;
-            case 'Space':
+            case "Space":
                 this.isSpace = false;
                 break;
         }
@@ -149,7 +153,7 @@ class Game {
 
         return box1.intersectsBox(box2);
     };
-    
+
     async getJSON(url) {
         return fetch(url)
             .then((response) => response.json())
@@ -164,6 +168,19 @@ class Game {
         }
         return false;
     }
+    logged = (x) => {
+        if (x == 1) {
+            this.player.position.set(-40, 0, -50);
+            this.secondPlayer.position.set(-40, 0, -200);
+        } else {
+            this.player.position.set(-40, 0, -200);
+            this.secondPlayer.position.set(-40, 0, -50);
+        }
+    };
+    moveScnd = (pos) => {
+        this.secondPlayer.position.set(pos.x, pos.y, pos.z);
+        this.secondPlayer.rotation.y = pos.rot;
+    };
 
     render = () => {
         requestAnimationFrame(this.render);
@@ -231,8 +248,7 @@ class Game {
                         this.camera.position.z = oldZ;
                     }
                 }
-            } 
-            else {
+            } else {
                 this.oldYAngle = this.controls.getDirection()._y;
             }
 
@@ -249,7 +265,12 @@ class Game {
         }
 
         this.prevTime = time;
-
+        this.socket.emit("move", {
+            x: this.player.position.x,
+            y: this.player.position.y,
+            z: this.player.position.z,
+            rot: this.player.rotation.y,
+        });
         this.renderer.render(this.scene, this.camera);
     };
 }

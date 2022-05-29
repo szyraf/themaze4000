@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@700&display=swap");
+#blocker {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#instructions {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#kropka {
+    position: fixed;
+    top: calc(50% - 3px);
+    left: calc(50% - 3px);
+    background-color: yellowgreen;
+    border-radius: 3px;
+    width: 6px;
+    height: 6px;
+}
+#loginScreen {
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    color: white;
+    font-family: "Ubuntu", sans-serif;
+}
+#loginScreen > button {
+    border: 2px solid white;
+    background-color: #111111;
+    color: white;
+    transition: 0.2s linear;
+    cursor: pointer;
+}
+#loginScreen > button:hover {
+    transform: scale(1.2);
+}
