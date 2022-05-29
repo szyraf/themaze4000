@@ -9,6 +9,9 @@ class Net {
         this.socket.on("cantLog", function (msg) {
             Ui.cantLog();
         });
+        this.socket.on("userExists", function (msg) {
+            Ui.userExists();
+        });
         this.socket.on("moveScnd", function (position) {
             game.moveScnd(position);
         });

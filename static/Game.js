@@ -1,5 +1,8 @@
 import Playground from "./Playground.js";
 import PointerLockControls from "./PointerLockControls.js";
+import PressurePlate from "./PressurePlate.js";
+import Spikes from "./Spikes.js";
+import SafeSpikes from "./SafeSpikes.js";
 class Game {
     constructor(socket) {
         this.player;
@@ -59,9 +62,25 @@ class Game {
 
         window.addEventListener("resize", this.onWindowResize);
 
+        this.prsrplate = new PressurePlate(-80, -50);
+        this.objects.push(this.prsrplate);
+        this.scene.add(this.prsrplate);
+        this.scene.add(this.prsrplate.plate);
+
+        this.plate = new Spikes(-60, -50);
+        this.objects.push(this.plate);
+        this.scene.add(this.plate);
+        this.scene.add(this.plate.plate);
+
+        this.plates = new SafeSpikes(-100, -50);
+        this.objects.push(this.plates);
+        this.scene.add(this.plates);
+        this.scene.add(this.plates.plate);
+
         this.board = new Playground();
         this.scene.add(this.board.Object3d);
         this.scene.add(this.board.floor);
+        this.side = 0;
         this.init();
     }
 
@@ -169,6 +188,7 @@ class Game {
         return false;
     }
     logged = (x) => {
+        this.side = x;
         if (x == 1) {
             this.player.position.set(-40, 0, -50);
             this.secondPlayer.position.set(-40, 0, -200);
@@ -221,9 +241,16 @@ class Game {
 
             this.player.rotation.y = this.controls.getDirection()._y;
 
-            // this.raycaster.ray.origin.copy(this.player.position);
-            // const intersections = this.raycaster.intersectObjects(this.objects, false);
-            //if (intersections.length > 0) console.log(intersections[0]);
+            this.raycaster.ray.origin.copy(this.player.position);
+            const intersections = this.raycaster.intersectObjects(this.objects, false);
+            if (intersections.length > 0) {
+                intersections[0].object.onTouch();
+                if (intersections[0].object.name == "spikesLethal") {
+                    console.log(intersections[0].object);
+                    this.camera.position.set(-40, 0, -50);
+                    this.player.position.set(-40, 0, -50);
+                }
+            }
 
             if (this.isOnObject() === true) {
                 this.controls.moveRight(this.velocity.x * delta);
@@ -265,11 +292,13 @@ class Game {
         }
 
         this.prevTime = time;
+        TWEEN.update();
         this.socket.emit("move", {
             x: this.player.position.x,
             y: this.player.position.y,
             z: this.player.position.z,
             rot: this.player.rotation.y,
+            player: this.side,
         });
         this.renderer.render(this.scene, this.camera);
     };

@@ -28,5 +28,8 @@ class Ui {
     static cantLog() {
         document.getElementById("header").innerText = "Za dużo użytkowników, nie można się zalogować";
     }
+    static userExists() {
+        document.getElementById("header").innerText = "Taki użytkownik już się zalogował";
+    }
 }
 export default Ui;
