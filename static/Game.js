@@ -174,14 +174,6 @@ class Game {
         return box1.intersectsBox(box2);
     };
 
-    async getJSON(url) {
-        return fetch(url)
-            .then((response) => response.json())
-            .then((responseJson) => {
-                return responseJson;
-            });
-    }
-
     isOnObject() {
         for (let i = 0; i < this.walls.children.length; i++) {
             if (this.detectCollisionCubes(this.player, this.walls.children[i])) return true;

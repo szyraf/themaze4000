@@ -30,13 +30,15 @@ io.on("connection", (socket) => {
             if (tab.length != 2) {
                 if (tab.indexOf(username) >= 0) {
                     socket.emit("userExists", tab.length);
-                } else {
+                } 
+                else {
                     console.log("username: " + username);
                     tab.push(username);
                     base.update({ name: "users" }, { $set: { players: tab } }, function (err, newDoc) {});
                     socket.emit("logged", tab.length);
                 }
-            } else {
+            } 
+            else {
                 socket.emit("cantLog", tab.length);
             }
         });
