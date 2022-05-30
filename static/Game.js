@@ -6,6 +6,7 @@ import SafeSpikes from "./SafeSpikes.js";
 class Game {
     constructor(socket) {
         this.player;
+        this.playerRotationY = 0;
         this.box;
         this.socket = socket;
         this.objects = [];
@@ -239,26 +240,17 @@ class Game {
             let newX = this.player.position.x;
             let newZ = this.player.position.z;
 
-            this.player.rotation.y = this.controls.getDirection()._y;
-
-            this.raycaster.ray.origin.copy(this.player.position);
-            const intersections = this.raycaster.intersectObjects(this.objects, false);
-            if (intersections.length > 0) {
-                intersections[0].object.onTouch();
-                if (intersections[0].object.name == "spikesLethal") {
-                    console.log(intersections[0].object);
-                    this.camera.position.set(-40, 0, -50);
-                    this.player.position.set(-40, 0, -50);
-                }
-            }
+            this.playerRotationY = this.controls.getDirection()._y;
 
             if (this.isOnObject() === true) {
+                console.log("tak");
                 this.controls.moveRight(this.velocity.x * delta);
                 this.controls.moveForward(this.velocity.z * delta);
                 this.player.position.x = this.controls.getObject().position.x;
                 this.player.position.z = this.controls.getObject().position.z;
 
-                this.player.rotation.y = this.oldYAngle;
+                this.playerRotationY = this.oldYAngle;
+
                 this.player.position.x = newX;
                 this.camera.position.x = newX;
                 this.player.position.z = oldZ;
@@ -279,6 +271,18 @@ class Game {
                 this.oldYAngle = this.controls.getDirection()._y;
             }
 
+            // tutaj dopiero
+            this.raycaster.ray.origin.copy(this.player.position);
+            const intersections = this.raycaster.intersectObjects(this.objects, false);
+            if (intersections.length > 0) {
+                intersections[0].object.onTouch();
+                if (intersections[0].object.name == "spikesLethal") {
+                    console.log(intersections[0].object);
+                    this.camera.position.set(-40, 0, -50);
+                    this.player.position.set(-40, 0, -50);
+                }
+            }
+
             this.controls.getObject().position.y += this.velocity.y * deltaNoSprint; // new behavior
             this.player.position.y = this.controls.getObject().position.y - 10;
 
@@ -297,7 +301,7 @@ class Game {
             x: this.player.position.x,
             y: this.player.position.y,
             z: this.player.position.z,
-            rot: this.player.rotation.y,
+            rot: this.playerRotationY,
             player: this.side,
         });
         this.renderer.render(this.scene, this.camera);
