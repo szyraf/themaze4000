@@ -105,16 +105,32 @@ class Game {
     async init() {
         let loader = new THREE.ObjectLoader();
         this.walls = await loader.loadAsync("./scene.json");
-        let texture = new THREE.TextureLoader().load("./textures/wall.png");
-        texture.wrapS = THREE.RepeatWrapping;
-        texture.wrapT = THREE.RepeatWrapping;
+        
         this.walls.children.forEach((el) => {
             if (el.name != "szyba") {
-                console.log(el.scale.y);
-                let help;
-                if (el.scale.x > el.scale.z) help = el.scale.x;
-                else help = el.scale.z;
-                texture.repeat.set(help / 20, el.scale.y / 20);
+                // x => z, y
+                // y => x, z
+                // z => x, y
+
+                let texture = new THREE.TextureLoader().load("./textures/wall.png");
+                texture.wrapS = THREE.RepeatWrapping;
+                texture.wrapT = THREE.RepeatWrapping;
+
+                let tab = []
+                console.log(el);
+                console.log("tab");
+                if (el.scale.x == 0.01) {
+                    tab = [el.scale.z, el.scale.y];
+                }
+                else if (el.scale.y == 0.01) {
+                    tab = [el.scale.x, el.scale.z];
+                }
+                else if (el.scale.z == 0.01) {
+                    tab = [el.scale.x, el.scale.y];
+                }
+                console.log(tab);
+
+                texture.repeat.set(tab[0] / 20 / 2, tab[1] / 20 / 2);
                 el.material.emissive.setHex(0x000000);
                 el.material.map = texture;
                 el.material.needsUpdate = true;
