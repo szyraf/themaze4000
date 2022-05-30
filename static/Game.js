@@ -1,8 +1,11 @@
 import Playground from "./Playground.js";
-import PointerLockControls from "./PointerLockControls.js";
+import PointerLockControls from "./libs/PointerLockControls.js";
 import PressurePlate from "./PressurePlate.js";
 import Spikes from "./Spikes.js";
 import SafeSpikes from "./SafeSpikes.js";
+import * as THREE from "three";
+import { GLTFLoader } from "GLTFLoader";
+
 class Game {
     constructor(socket) {
         this.player;
@@ -52,13 +55,14 @@ class Game {
 
         this.scene.add(this.player);
 
-        this.secondPlayer = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20).toNonIndexed(), this.boxMaterial);
+        this.secondPlayer = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), this.boxMaterial);
 
         this.scene.add(this.secondPlayer);
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true });
         this.renderer.setPixelRatio(window.devicePixelRatio);
         this.renderer.setSize(window.innerWidth, window.innerHeight);
+        this.renderer.outputEncoding = THREE.sRGBEncoding;
         document.body.appendChild(this.renderer.domElement);
 
         window.addEventListener("resize", this.onWindowResize);
@@ -82,12 +86,40 @@ class Game {
         this.scene.add(this.board.Object3d);
         this.scene.add(this.board.floor);
         this.side = 0;
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        this.scene.add(ambientLight);
+        const loader = new GLTFLoader();
+        loader.load("./models/keypad/scene.gltf", (gltf) => {
+            gltf.scene.traverse((c) => {
+                c.castShadow = true;
+            });
+            gltf.scene.position.set(-50, 10, -40);
+            gltf.scene.scale.set(50, 50, 50);
+            console.log(gltf.scene);
+            this.scene.add(gltf.scene);
+        });
+
         this.init();
     }
 
     async init() {
         let loader = new THREE.ObjectLoader();
         this.walls = await loader.loadAsync("./scene.json");
+        let texture = new THREE.TextureLoader().load("./textures/wall.png");
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.RepeatWrapping;
+        this.walls.children.forEach((el) => {
+            if (el.name != "szyba") {
+                console.log(el.scale.y);
+                let help;
+                if (el.scale.x > el.scale.z) help = el.scale.x;
+                else help = el.scale.z;
+                texture.repeat.set(help / 20, el.scale.y / 20);
+                el.material.emissive.setHex(0x000000);
+                el.material.map = texture;
+                el.material.needsUpdate = true;
+            }
+        });
         this.scene.add(this.walls);
         this.render();
     }

@@ -2,13 +2,13 @@ class PressurePlate extends THREE.Mesh {
     constructor(x, z) {
         super();
         this.position.set(x, 0, z);
-        this.geometry = new THREE.BoxGeometry(5, 20, 5);
+        this.geometry = new THREE.BoxGeometry(7, 20, 7);
         this.material = new THREE.MeshBasicMaterial({
             side: THREE.DoubleSide,
             wireframe: false,
             transparent: true,
-            opacity: 1,
-            color: "#000000",
+            opacity: 0.5,
+            color: "#ff0000",
             visible: false,
         });
         const geometry = new THREE.BoxGeometry(7, 1, 7);
