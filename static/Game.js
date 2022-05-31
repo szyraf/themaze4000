@@ -5,6 +5,8 @@ import Spikes from "./Spikes.js";
 import SafeSpikes from "./SafeSpikes.js";
 import * as THREE from "three";
 import { GLTFLoader } from "GLTFLoader";
+import Net from "./Net.js";
+import Levelone from "./levels/Levelone.js";
 
 class Game {
     constructor(socket) {
@@ -14,7 +16,7 @@ class Game {
         this.socket = socket;
         this.objects = [];
         this.collidableMesh = [];
-
+        this.positions;
         this.moveForward = false;
         this.moveBackward = false;
         this.moveLeft = false;
@@ -23,6 +25,8 @@ class Game {
         this.canJump = false;
         this.sprint = 1;
         this.oldYAngle;
+        this.clickable = [];
+        this.Levelone;
 
         this.prevTime = performance.now();
         this.velocity = new THREE.Vector3();
@@ -40,7 +44,8 @@ class Game {
 
         document.addEventListener("keydown", this.onKeyDown);
         document.addEventListener("keyup", this.onKeyUp);
-
+        this.raycasterForMouse = new THREE.Raycaster();
+        this.mouseVector = new THREE.Vector2();
         this.raycaster = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, 1, 0), -3.5, 10);
 
         this.boxMaterial = new THREE.MeshBasicMaterial({
@@ -88,24 +93,33 @@ class Game {
         this.side = 0;
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
         this.scene.add(ambientLight);
-        const loader = new GLTFLoader();
-        loader.load("./models/keypad/scene.gltf", (gltf) => {
-            gltf.scene.traverse((c) => {
-                c.castShadow = true;
-            });
-            gltf.scene.position.set(-50, 10, -40);
-            gltf.scene.scale.set(50, 50, 50);
-            console.log(gltf.scene);
-            this.scene.add(gltf.scene);
-        });
 
+        window.addEventListener("mousedown", (e) => {
+            this.mouseVector.x = (e.clientX / window.innerWidth) * 2 - 1;
+            this.mouseVector.y = -(e.clientY / window.innerHeight) * 2 + 1;
+            this.raycasterForMouse.setFromCamera(this.mouseVector, this.camera);
+            console.log(this.clickable);
+            const intersects = this.raycasterForMouse.intersectObjects(this.clickable);
+            console.log(intersects);
+            if (intersects.length > 0) {
+                console.log(intersects[0].object);
+            }
+        });
         this.init();
     }
 
     async init() {
+        await fetch("/positions", { method: "post" }) // fetch
+            .then((response) => response.json())
+            .then(
+                (data) => {
+                    this.positions = data.positions;
+                } // dane odpowiedzi z serwera
+            );
+        console.log(this.positions);
+        this.Levelone = new Levelone(this.positions, this.scene, this.clickable);
         let loader = new THREE.ObjectLoader();
         this.walls = await loader.loadAsync("./scene.json");
-        
         this.walls.children.forEach((el) => {
             if (el.name != "szyba") {
                 // x => z, y
@@ -116,19 +130,15 @@ class Game {
                 texture.wrapS = THREE.RepeatWrapping;
                 texture.wrapT = THREE.RepeatWrapping;
 
-                let tab = []
-                console.log(el);
-                console.log("tab");
+                let tab = [];
+
                 if (el.scale.x == 0.01) {
                     tab = [el.scale.z, el.scale.y];
-                }
-                else if (el.scale.y == 0.01) {
+                } else if (el.scale.y == 0.01) {
                     tab = [el.scale.x, el.scale.z];
-                }
-                else if (el.scale.z == 0.01) {
+                } else if (el.scale.z == 0.01) {
                     tab = [el.scale.x, el.scale.y];
                 }
-                console.log(tab);
 
                 texture.repeat.set(tab[0] / 20 / 2, tab[1] / 20 / 2);
                 el.material.emissive.setHex(0x000000);
@@ -230,13 +240,17 @@ class Game {
     }
     logged = (x) => {
         this.side = x;
+        console.log(x);
         if (x == 1) {
-            this.player.position.set(-40, 0, -50);
-            this.secondPlayer.position.set(-40, 0, -200);
+            this.camera.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
+            this.player.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
+            this.secondPlayer.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
         } else {
-            this.player.position.set(-40, 0, -200);
-            this.secondPlayer.position.set(-40, 0, -50);
+            this.camera.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
+            this.player.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
+            this.secondPlayer.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
         }
+        console.log(this.player.position);
     };
     moveScnd = (pos) => {
         this.secondPlayer.position.set(pos.x, pos.y, pos.z);

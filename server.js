@@ -19,6 +19,14 @@ app.get("/", function (req, res) {
     console.log(__dirname);
 });
 
+app.post("/positions", function (req, res) {
+    console.log("hej");
+    base.findOne({ name: "position" }, function (err, doc) {
+        console.log(doc);
+        res.json(doc);
+    });
+});
+
 io.on("connection", (socket) => {
     console.log("a user connected");
     socket.on("disconnect", () => {
@@ -46,6 +54,24 @@ io.on("connection", (socket) => {
     });
     socket.on("reset", (socket) => {
         base.update({ name: "users" }, { $set: { players: [] } }, function (err, newDoc) {});
+        base.update(
+            {
+                name: "position",
+            },
+            {
+                $set: {
+                    positions: {
+                        keypad1: { x: -200, y: 10, z: -90 },
+                        keypad2: { x: -200, y: 10, z: -190 },
+                        p1: { x: -40, y: 0, z: -70 },
+                        p2: { x: -40, y: 0, z: -180 },
+                    },
+                },
+            },
+            function (err, newDoc) {
+                console.log(newDoc);
+            }
+        );
         console.log("zresetowano");
     });
 });
