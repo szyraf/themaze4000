@@ -32,13 +32,34 @@
                 </p>
             </div>
         </div>
-        <div id="kropka"></div>
+        <div id="kropka" class="kropka"></div>
         <dialog id="loginScreen">
             <h1 id="header">Witaj użytkowniku!</h1>
             <div>Podaj nick:</div>
             <input type="text" id="username" />
             <button id="login">Zaloguj</button>
             <button id="reset">Zresetuj grę</button>
+        </dialog>
+        <dialog id="keypad">
+            <div class="keypadContainer">
+                <input id="code" type="number" />
+                <div class="keypad">
+                    <button onclick="document.getElementById('code').value += 1">1</button>
+                    <button onclick="document.getElementById('code').value += 2">2</button>
+                    <button onclick="document.getElementById('code').value += 3">3</button>
+                    <button onclick="document.getElementById('code').value += 4">4</button>
+                    <button onclick="document.getElementById('code').value += 5">5</button>
+                    <button onclick="document.getElementById('code').value += 6">6</button>
+                    <button onclick="document.getElementById('code').value += 7">7</button>
+                    <button onclick="document.getElementById('code').value += 8">8</button>
+                    <button onclick="document.getElementById('code').value += 9">9</button>
+                    <div></div>
+                    <button onclick="document.getElementById('code').value += 0">0</button>
+                    <div></div>
+                </div>
+                <button id="approve">Zatwierdź</button>
+                <button id="closeKeypad">Zamknij</button>
+            </div>
         </dialog>
     </body>
 </html>

@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@700&display=swap");
 body {
-    margin: 0;
-    padding: 0;
+    margin: 0px;
+    padding: 0px;
 }
 
 #blocker {
@@ -25,7 +25,7 @@ body {
     cursor: pointer;
 }
 
-#kropka {
+.kropka {
     position: fixed;
     top: calc(50% - 3px);
     left: calc(50% - 3px);
@@ -33,6 +33,13 @@ body {
     border-radius: 3px;
     width: 6px;
     height: 6px;
+}
+.biggerKropka {
+    border: 2px solid yellowgreen;
+    background-color: transparent;
+    border-radius: 200px;
+    width: 12px;
+    height: 12px;
 }
 #loginScreen {
     width: 100%;
@@ -50,4 +57,24 @@ body {
 }
 #loginScreen > button:hover {
     transform: scale(1.2);
+}
+
+#keypad {
+    background-color: black;
+    height: 250px;
+    border: 2px solid white;
+    border-radius: 10px;
+}
+.keypadContainer {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 25px);
+    grid-template-rows: repeat(4, 25px);
 }

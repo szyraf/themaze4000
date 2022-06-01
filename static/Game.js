@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "GLTFLoader";
 import Net from "./Net.js";
 import Levelone from "./levels/Levelone.js";
+import Ui from "./Ui.js";
 
 class Game {
     constructor(socket) {
@@ -27,6 +28,9 @@ class Game {
         this.oldYAngle;
         this.clickable = [];
         this.Levelone;
+        this.canClick = false;
+        this.clickObject = null;
+        this.shown = true;
 
         this.prevTime = performance.now();
         this.velocity = new THREE.Vector3();
@@ -94,20 +98,40 @@ class Game {
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
         this.scene.add(ambientLight);
 
-        window.addEventListener("mousedown", (e) => {
+        window.addEventListener("mousemove", (e) => {
             this.mouseVector.x = (e.clientX / window.innerWidth) * 2 - 1;
             this.mouseVector.y = -(e.clientY / window.innerHeight) * 2 + 1;
             this.raycasterForMouse.setFromCamera(this.mouseVector, this.camera);
-            console.log(this.clickable);
+
             const intersects = this.raycasterForMouse.intersectObjects(this.clickable);
-            console.log(intersects);
-            if (intersects.length > 0) {
-                console.log(intersects[0].object);
+            if (intersects.length > 0 && intersects[0].distance < 2.5) {
+                console.log(intersects);
+                this.canClick = true;
+                this.clickObject = intersects[0].object;
+                Ui.biggerKropka();
+            } else {
+                this.canClick = false;
+                this.clickObject = null;
+                Ui.smallerKropka();
             }
+        });
+        window.addEventListener("mousedown", (e) => {
+            this.clickAnObject();
         });
         this.init();
     }
 
+    clickAnObject() {
+        if (this.shown) {
+            if (this.canClick) {
+                console.log(this.clickObject);
+                if (this.clickObject.name == "keypad") {
+                    Ui.displayKeypad();
+                    this.shown = false;
+                }
+            }
+        }
+    }
     async init() {
         await fetch("/positions", { method: "post" }) // fetch
             .then((response) => response.json())
@@ -170,6 +194,9 @@ class Game {
             case "ArrowRight":
             case "KeyD":
                 this.moveRight = true;
+                break;
+            case "KeyE":
+                this.clickAnObject();
                 break;
             case "Space":
                 this.isSpace = true;

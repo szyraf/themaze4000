@@ -15,11 +15,28 @@ class Ui {
         game.controls.addEventListener("lock", function () {
             document.getElementById("instructions").style.display = "none";
             document.getElementById("blocker").style.display = "none";
+            document.getElementById("kropka").style.display = "";
+            game.shown = true;
         });
 
         game.controls.addEventListener("unlock", function () {
             document.getElementById("blocker").style.display = "block";
             document.getElementById("instructions").style.display = "";
+            document.getElementById("kropka").style.display = "none";
+            game.shown = false;
+        });
+        document.getElementById("code").addEventListener("focus", function () {
+            game.controls.unlock();
+        });
+        document.getElementById("approve").addEventListener("click", function () {
+            game.controls.lock();
+            document.getElementById("keypad").close();
+            game.shown = true;
+        });
+        document.getElementById("closeKeypad").addEventListener("click", function () {
+            game.controls.lock();
+            document.getElementById("keypad").close();
+            game.shown = true;
         });
     }
     static killModal() {
@@ -30,6 +47,16 @@ class Ui {
     }
     static userExists() {
         document.getElementById("header").innerText = "Taki użytkownik już się zalogował";
+    }
+    static biggerKropka() {
+        document.getElementById("kropka").classList.add("biggerKropka");
+    }
+    static smallerKropka() {
+        document.getElementById("kropka").classList.remove("biggerKropka");
+    }
+    static displayKeypad() {
+        document.getElementById("keypad").showModal();
+        document.getElementById("code").focus();
     }
 }
 export default Ui;

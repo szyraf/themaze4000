@@ -8,6 +8,7 @@ class Levelone {
         const geometry = new THREE.BoxGeometry(3, 3, 2);
         const material = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide, visible: false });
         this.hitboxOne = new THREE.Mesh(geometry, material);
+        this.hitboxOne.name = "keypad";
         this.hitboxTwo = this.hitboxOne.clone();
         loaderer.load("../models/keypad/scene.gltf", (gltf) => {
             console.log(gltf.scene);
