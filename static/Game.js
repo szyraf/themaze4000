@@ -56,6 +56,7 @@ class Game {
             specular: 0xffffff,
             flatShading: true,
             vertexColors: true,
+            color: 0xff0000,
         });
 
         this.boxGeomeplayer = new THREE.CylinderGeometry(3.5, 3.5, 7, 100);
@@ -99,13 +100,13 @@ class Game {
         this.scene.add(ambientLight);
 
         window.addEventListener("mousemove", (e) => {
-            this.mouseVector.x = (e.clientX / window.innerWidth) * 2 - 1;
-            this.mouseVector.y = -(e.clientY / window.innerHeight) * 2 + 1;
+            console.log(e);
+            this.mouseVector.x = (window.innerWidth / 2 / window.innerWidth) * 2 - 1;
+            this.mouseVector.y = -(window.innerHeight / 2 / window.innerHeight) * 2 + 1;
             this.raycasterForMouse.setFromCamera(this.mouseVector, this.camera);
 
             const intersects = this.raycasterForMouse.intersectObjects(this.clickable);
             if (intersects.length > 0 && intersects[0].distance < 2.5) {
-                console.log(intersects);
                 this.canClick = true;
                 this.clickObject = intersects[0].object;
                 Ui.biggerKropka();
