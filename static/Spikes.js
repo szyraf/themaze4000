@@ -2,7 +2,6 @@ import PressurePlate from "./PressurePlate.js";
 class Spikes extends PressurePlate {
     constructor(x, z) {
         super(x, z);
-        console.log(this.plate);
         let spikes = new THREE.Object3D();
         let texture = new THREE.TextureLoader().load("./textures/spikes.jpg");
         const geometry = new THREE.BoxGeometry(0.5, 15, 0.5);

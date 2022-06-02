@@ -42,7 +42,9 @@ io.on("connection", (socket) => {
                     console.log("username: " + username);
                     tab.push(username);
                     base.update({ name: "users" }, { $set: { players: tab } }, function (err, newDoc) {});
-                    socket.emit("logged", tab.length);
+                    base.findOne({ name: "codes", player: tab.length }, function (err, doc) {
+                        socket.emit("logged", { player: tab.length, code: doc.code, answer: doc.answer });
+                    });
                 }
             } else {
                 socket.emit("cantLog", tab.length);
@@ -54,24 +56,72 @@ io.on("connection", (socket) => {
     });
     socket.on("reset", (socket) => {
         base.update({ name: "users" }, { $set: { players: [] } }, function (err, newDoc) {});
-        base.update(
-            {
-                name: "position",
-            },
-            {
-                $set: {
-                    positions: {
-                        keypad1: { x: -200, y: 10, z: -90 },
-                        keypad2: { x: -200, y: 10, z: -190 },
-                        p1: { x: -40, y: 0, z: -70 },
-                        p2: { x: -40, y: 0, z: -180 },
-                    },
-                },
-            },
-            function (err, newDoc) {
-                console.log(newDoc);
+        // base.update(
+        //     {
+        //         name: "position",
+        //     },
+        //     {
+        //         $set: {
+        //             positions: {
+        //                 keypad1: { x: -200, y: 10, z: -90 },
+        //                 keypad2: { x: -200, y: 10, z: -190 },
+        //                 p1: { x: -40, y: 0, z: -70 },
+        //                 p2: { x: -40, y: 0, z: -180 },
+        //             },
+        //         },
+        //     },
+        //     function (err, newDoc) {
+        //         console.log(newDoc);
+        //     }
+        // );
+        Math.floor(Math.random() * (3 - 1)) + 1;
+        let code1 = "";
+        let code2 = "";
+        for (let i = 0; i < 10; i++) {
+            let x = Math.floor(Math.random() * (4 - 1)) + 1;
+            code1 += x;
+        }
+        for (let i = 0; i < 10; i++) {
+            let x = Math.floor(Math.random() * (4 - 1)) + 1;
+            code2 += x;
+        }
+        console.log(code1);
+        console.log(code2);
+        let answer1 = "";
+        let answer2 = "";
+        let counter = 1;
+        code1.split("").forEach((element, i) => {
+            if (i > 0) {
+                if (code1[i - 1] != element) {
+                    answer1 += counter.toString() + code1[i - 1];
+                    counter = 1;
+                } else {
+                    counter++;
+                }
             }
-        );
+            if (i + 1 == 10) {
+                answer1 += counter.toString() + code1[i];
+            }
+        });
+        counter = 1;
+        code2.split("").forEach((element, i) => {
+            if (i > 0) {
+                if (code2[i - 1] != element) {
+                    answer2 += counter.toString() + code2[i - 1];
+                    counter = 1;
+                } else {
+                    counter++;
+                }
+            }
+            if (i + 1 == 10) {
+                answer2 += counter.toString() + code2[i];
+            }
+        });
+        base.update({ name: "codes", player: 1 }, { $set: { code: code1, answer: answer1 } });
+        base.update({ name: "codes", player: 2 }, { $set: { code: code2, answer: answer2 } });
+        console.log(answer1);
+        console.log(answer2);
+
         console.log("zresetowano");
     });
 });

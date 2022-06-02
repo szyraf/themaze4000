@@ -1,9 +1,10 @@
 import { GLTFLoader } from "GLTFLoader";
 class Levelone {
     constructor(positions, scene, clickable) {
-        console.log(positions);
         this.keypadOne;
         this.keypadTwo;
+        this.code = "";
+        this.answer = "";
         const loaderer = new GLTFLoader();
         const geometry = new THREE.BoxGeometry(3, 3, 2);
         const material = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide, visible: false });
@@ -11,7 +12,6 @@ class Levelone {
         this.hitboxOne.name = "keypad";
         this.hitboxTwo = this.hitboxOne.clone();
         loaderer.load("../models/keypad/scene.gltf", (gltf) => {
-            console.log(gltf.scene);
             gltf.scene.traverse((c) => {
                 c.castShadow = true;
             });
@@ -19,7 +19,7 @@ class Levelone {
 
             gltf.scene.rotation.y = 1.5 * Math.PI;
             gltf.scene.scale.set(50, 50, 50);
-            console.log(gltf.scene);
+
             this.keypadOne = gltf.scene;
             const clone = this.keypadOne.clone();
             clone.position.set(positions.keypad2.x, positions.keypad2.y, positions.keypad2.z);
@@ -33,6 +33,10 @@ class Levelone {
             clickable.push(this.hitboxOne);
             clickable.push(this.hitboxTwo);
         });
+    }
+    setCodes(code, answer) {
+        this.code = code;
+        this.answer = answer;
     }
 }
 export default Levelone;

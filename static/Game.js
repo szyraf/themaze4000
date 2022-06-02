@@ -100,7 +100,6 @@ class Game {
         this.scene.add(ambientLight);
 
         window.addEventListener("mousemove", (e) => {
-            console.log(e);
             this.mouseVector.x = (window.innerWidth / 2 / window.innerWidth) * 2 - 1;
             this.mouseVector.y = -(window.innerHeight / 2 / window.innerHeight) * 2 + 1;
             this.raycasterForMouse.setFromCamera(this.mouseVector, this.camera);
@@ -141,7 +140,6 @@ class Game {
                     this.positions = data.positions;
                 } // dane odpowiedzi z serwera
             );
-        console.log(this.positions);
         this.Levelone = new Levelone(this.positions, this.scene, this.clickable);
         let loader = new THREE.ObjectLoader();
         this.walls = await loader.loadAsync("./scene.json");
@@ -267,9 +265,8 @@ class Game {
         return false;
     }
     logged = (x) => {
-        this.side = x;
-        console.log(x);
-        if (x == 1) {
+        this.side = x.player;
+        if (x.player == 1) {
             this.camera.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
             this.player.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
             this.secondPlayer.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
@@ -278,6 +275,8 @@ class Game {
             this.player.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
             this.secondPlayer.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
         }
+        console.log(x.code);
+        this.Levelone.setCodes(x.code, x.answer);
         console.log(this.player.position);
     };
     moveScnd = (pos) => {

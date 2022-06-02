@@ -29,9 +29,16 @@ class Ui {
             game.controls.unlock();
         });
         document.getElementById("approve").addEventListener("click", function () {
-            game.controls.lock();
-            document.getElementById("keypad").close();
-            game.shown = true;
+            console.log(document.getElementById("code").value.toString());
+            console.log(game.Levelone.answer);
+            if (document.getElementById("code").value.toString() == game.Levelone.answer) {
+                console.log("udało się!");
+            } else {
+                console.log("porażka");
+            }
+            // game.controls.lock();
+            // document.getElementById("keypad").close();
+            // game.shown = true;
         });
         document.getElementById("closeKeypad").addEventListener("click", function () {
             game.controls.lock();
