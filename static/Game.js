@@ -145,7 +145,7 @@ class Game {
         this.allWalls = [];
         for (let i = 0; i < 4; i++) {
             let loader = new THREE.ObjectLoader();
-            this.walls = await loader.loadAsync("./scene.json");
+            this.walls = await loader.loadAsync("./maps/scene.json");
             this.walls.children.forEach((el) => {
                 if (el.name != "szyba") {
                     let texture = new THREE.TextureLoader().load("./textures/wall.png");
@@ -174,7 +174,7 @@ class Game {
             // levels
             loader = new THREE.ObjectLoader();
             if (i == 0 || i == 3) {
-                this.walls = await loader.loadAsync("./level" + (i + 1) + ".json");
+                this.walls = await loader.loadAsync("./maps/level" + (i + 1) + ".json");
                 this.walls.children.forEach((el) => {
                     if (el.name != "szyba") {
                         let texture = new THREE.TextureLoader().load("./textures/wall.png");
