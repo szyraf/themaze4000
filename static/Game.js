@@ -173,7 +173,7 @@ class Game {
 
             // levels
             loader = new THREE.ObjectLoader();
-            if (i == 0 || i == 3) {
+            if (i == 0 || i == 2 || i == 3) {
                 this.walls = await loader.loadAsync("./maps/level" + (i + 1) + ".json");
                 this.walls.children.forEach((el) => {
                     if (el.name != "szyba") {
