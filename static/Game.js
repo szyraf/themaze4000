@@ -104,7 +104,7 @@ class Game {
             this.raycasterForMouse.setFromCamera(this.mouseVector, this.camera);
 
             const intersects = this.raycasterForMouse.intersectObjects(this.clickable);
-            if (intersects.length > 0 && intersects[0].distance < 2.5) {
+            if (intersects.length > 0 && intersects[0].distance < 4) {
                 this.canClick = true;
                 this.clickObject = intersects[0].object;
                 Ui.biggerKropka();
@@ -129,6 +129,9 @@ class Game {
                 if (this.clickObject.name == "keypad") {
                     Ui.displayKeypad();
                     this.shown = false;
+                }
+                if (this.clickObject.name == "look") {
+                    this.socket.emit("showCodes");
                 }
             }
         }

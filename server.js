@@ -51,6 +51,9 @@ io.on("connection", (socket) => {
             }
         });
     });
+    socket.on("showCodes", (x) => {
+        io.emit("showCodes");
+    });
     socket.on("checkCode", (x) => {
         console.log(x);
         base.findOne({ name: "codes", player: x.player }, function (err, doc) {

@@ -8,6 +8,9 @@ class Levelone {
         this.keypadTwo;
         this.code = "";
         this.answer = "";
+        this.codeText;
+        this.lookandsay;
+        this.loader = new FontLoader();
         const loaderer = new GLTFLoader();
         const geometry = new THREE.BoxGeometry(3, 3, 2);
         const material = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide, visible: false });
@@ -16,27 +19,31 @@ class Levelone {
         this.hitboxTwo = this.hitboxOne.clone();
         this.doors1 = new Doors(-203, 15, -70, 1);
         this.doors2 = new Doors(-203, 15, -170, 2);
+        this.shown = false;
+        this.scene = scene;
         doors.push(this.doors1, this.doors2);
 
         // const geometry2 = new THREE.BoxGeometry(10, 10, 40);
-        // const material2 = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+
         // this.shelf1 = new THREE.Mesh(geometry2, material2);
         // this.shelf1.position.set(-45, 5, -90);
         // scene.add(this.shelf1)
-        const loader = new FontLoader();
 
-        loader.load("https://threejs.org/examples/fonts/helvetiker_regular.typeface.json", function (font) {
-            const geometry = new TextGeometry("Hello three.js!", {
+        this.loader.load("https://threejs.org/examples/fonts/helvetiker_regular.typeface.json", (font) => {
+            const material2 = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+
+            const geometry4 = new TextGeometry("Look and say", {
                 font: font,
-                size: 80,
-                height: 5,
+                size: 5,
+                height: 1,
                 curveSegments: 12,
-                bevelEnabled: true,
-                bevelThickness: 10,
-                bevelSize: 8,
-                bevelOffset: 0,
-                bevelSegments: 5,
             });
+
+            this.lookandsay = new THREE.Mesh(geometry4, material2);
+            this.lookandsay.position.set(0, 10, -140);
+            this.lookandsay.rotation.y = (3 * Math.PI) / 2;
+            this.lookandsay.name = "look";
+            scene.add(this.lookandsay);
         });
         loaderer.load("../models/keypad/scene.gltf", (gltf) => {
             gltf.scene.traverse((c) => {
@@ -61,16 +68,44 @@ class Levelone {
             scene.add(this.doors2);
             clickable.push(this.hitboxOne);
             clickable.push(this.hitboxTwo);
+            clickable.push(this.lookandsay);
         });
         socket.on("openLevelOneDoors", (x) => {
             console.log(x);
             if (x == 1) this.doors1.open();
             else this.doors2.open();
         });
+        socket.on("showCodes", (x) => {
+            if (!this.shown) {
+                new TWEEN.Tween(this.codeText.position) // co
+                    .to({ x: this.codeText.position.x - 1 }, 400) // do jakiej pozycji, w jakim czasie
+                    .repeat(0) // liczba powtórzeń
+                    .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
+                    .onUpdate(() => {})
+                    .onComplete(() => {}) // funkcja po zakończeniu animacji
+                    .start();
+
+                this.shown = true;
+            }
+        });
     }
     setCodes(code, answer) {
         this.code = code;
         this.answer = answer;
+        this.loader.load("https://threejs.org/examples/fonts/helvetiker_regular.typeface.json", (font) => {
+            const material2 = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+            const geometry2 = new TextGeometry(this.code, {
+                font: font,
+                size: 5,
+                height: 1,
+                curveSegments: 12,
+            });
+
+            this.codeText = new THREE.Mesh(geometry2, material2);
+            this.codeText.position.set(1, 20, -150);
+            this.codeText.rotation.y = (3 * Math.PI) / 2;
+            this.scene.add(this.codeText);
+        });
     }
 }
 export default Levelone;
