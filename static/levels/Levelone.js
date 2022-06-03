@@ -13,7 +13,7 @@ class Levelone {
         this.hitboxOne.name = "keypad";
         this.hitboxTwo = this.hitboxOne.clone();
         this.doors1 = new Doors(-203, 15, -70, 1);
-        this.doors2 = new Doors(-203, 15, -170, 1);
+        this.doors2 = new Doors(-203, 15, -170, 2);
         loaderer.load("../models/keypad/scene.gltf", (gltf) => {
             gltf.scene.traverse((c) => {
                 c.castShadow = true;

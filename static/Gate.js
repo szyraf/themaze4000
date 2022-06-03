@@ -10,7 +10,6 @@ class Gate extends Doors {
             wireframe: false,
             opacity: 0.3,
             color: 0xff0000,
-            transparent: true,
             visible: true,
         });
         this.isOpen = false;

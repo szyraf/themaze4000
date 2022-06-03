@@ -6,7 +6,6 @@ class Doors extends THREE.Mesh {
         this.material = new THREE.MeshBasicMaterial({
             side: THREE.DoubleSide,
             wireframe: false,
-            transparent: true,
             visible: true,
             map: new THREE.TextureLoader().load("./textures/doors.jpg"),
         });
