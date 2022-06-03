@@ -142,7 +142,7 @@ class Game {
             );
         this.Levelone = new Levelone(this.positions, this.scene, this.clickable);
 
-        this.allWalls = []
+        this.allWalls = [];
         for (let i = 0; i < 4; i++) {
             let loader = new THREE.ObjectLoader();
             this.walls = await loader.loadAsync("./scene.json");
@@ -155,11 +155,9 @@ class Game {
                     let tab = [];
                     if (el.scale.x == 0.01) {
                         tab = [el.scale.z, el.scale.y];
-                    } 
-                    else if (el.scale.y == 0.01) {
+                    } else if (el.scale.y == 0.01) {
                         tab = [el.scale.x, el.scale.z];
-                    } 
-                    else if (el.scale.z == 0.01) {
+                    } else if (el.scale.z == 0.01) {
                         tab = [el.scale.x, el.scale.y];
                     }
 
@@ -169,13 +167,13 @@ class Game {
                     el.material.needsUpdate = true;
                 }
             });
-            this.walls.position.x = - i * 20 * 12;
+            this.walls.position.x = -i * 20 * 12;
             this.scene.add(this.walls);
-            this.allWalls.push(this.walls)
+            this.allWalls.push(this.walls);
 
             // levels
             loader = new THREE.ObjectLoader();
-            if(i == 0 || i == 3) {
+            if (i == 0 || i == 3) {
                 this.walls = await loader.loadAsync("./level" + (i + 1) + ".json");
                 this.walls.children.forEach((el) => {
                     if (el.name != "szyba") {
@@ -186,11 +184,9 @@ class Game {
                         let tab = [];
                         if (el.scale.x == 0.01) {
                             tab = [el.scale.z, el.scale.y];
-                        } 
-                        else if (el.scale.y == 0.01) {
+                        } else if (el.scale.y == 0.01) {
                             tab = [el.scale.x, el.scale.z];
-                        } 
-                        else if (el.scale.z == 0.01) {
+                        } else if (el.scale.z == 0.01) {
                             tab = [el.scale.x, el.scale.y];
                         }
 
@@ -200,9 +196,9 @@ class Game {
                         el.material.needsUpdate = true;
                     }
                 });
-                this.walls.position.x = - i * 20 * 12;
+                this.walls.position.x = -i * 20 * 12;
                 this.scene.add(this.walls);
-                this.allWalls.push(this.walls)
+                this.allWalls.push(this.walls);
             }
         }
 
@@ -210,8 +206,6 @@ class Game {
     }
 
     onKeyDown = (event) => {
-        console.log("DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD");
-        console.log(event.code);
         switch (event.code) {
             case "ArrowUp":
             case "KeyW":
@@ -245,8 +239,6 @@ class Game {
     };
 
     onKeyUp = (event) => {
-        console.log("UUUUUUUUUUUUUUUUUUUUUUUUUUUUU");
-        console.log(event.code);
         switch (event.code) {
             case "ArrowUp":
             case "KeyW":
@@ -318,9 +310,8 @@ class Game {
             this.player.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
             this.secondPlayer.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
         }
-        console.log(x.code);
+
         this.Levelone.setCodes(x.code, x.answer);
-        console.log(this.player.position);
     };
 
     moveScnd = (pos) => {
