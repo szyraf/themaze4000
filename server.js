@@ -51,6 +51,17 @@ io.on("connection", (socket) => {
             }
         });
     });
+    socket.on("checkCode", (x) => {
+        console.log(x);
+        base.findOne({ name: "codes", player: x.player }, function (err, doc) {
+            console.log(doc);
+            console.log(x.code);
+            if (x.code == doc.answer) {
+                console.log("lol");
+                io.emit("openLevelOneDoors", x.player);
+            }
+        });
+    });
     socket.on("move", (position) => {
         socket.broadcast.emit("moveScnd", position);
     });

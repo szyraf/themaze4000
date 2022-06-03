@@ -140,7 +140,7 @@ class Game {
                     this.positions = data.positions;
                 } // dane odpowiedzi z serwera
             );
-        this.Levelone = new Levelone(this.positions, this.scene, this.clickable);
+        this.Levelone = new Levelone(this.positions, this.scene, this.clickable, this.socket);
 
         this.allWalls = [];
         for (let i = 0; i < 4; i++) {

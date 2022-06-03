@@ -37,11 +37,7 @@ class Ui {
         document.getElementById("approve").addEventListener("click", function () {
             console.log(document.getElementById("code").value.toString());
             console.log(game.Levelone.answer);
-            if (document.getElementById("code").value.toString() == game.Levelone.answer) {
-                console.log("udało się!");
-            } else {
-                console.log("porażka");
-            }
+            net.checkCode(game.side, document.getElementById("code").value.toString());
             // game.controls.lock();
             // document.getElementById("keypad").close();
             // game.shown = true;

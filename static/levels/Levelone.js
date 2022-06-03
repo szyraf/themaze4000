@@ -1,6 +1,7 @@
 import { GLTFLoader } from "GLTFLoader";
+import Doors from "../Doors.js";
 class Levelone {
-    constructor(positions, scene, clickable) {
+    constructor(positions, scene, clickable, socket) {
         this.keypadOne;
         this.keypadTwo;
         this.code = "";
@@ -11,6 +12,7 @@ class Levelone {
         this.hitboxOne = new THREE.Mesh(geometry, material);
         this.hitboxOne.name = "keypad";
         this.hitboxTwo = this.hitboxOne.clone();
+        this.doors1 = new Doors(-50, 10, -90, 1);
         loaderer.load("../models/keypad/scene.gltf", (gltf) => {
             gltf.scene.traverse((c) => {
                 c.castShadow = true;
@@ -30,8 +32,12 @@ class Levelone {
             scene.add(this.keypadTwo);
             scene.add(this.hitboxOne);
             scene.add(this.hitboxTwo);
+            scene.add(this.doors1);
             clickable.push(this.hitboxOne);
             clickable.push(this.hitboxTwo);
+        });
+        socket.on("openLevelOneDoors", (x) => {
+            console.log(x);
         });
     }
     setCodes(code, answer) {

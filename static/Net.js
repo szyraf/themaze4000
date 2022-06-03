@@ -22,5 +22,9 @@ class Net {
     reset() {
         this.socket.emit("reset");
     }
+    checkCode(x, y) {
+        console.log("hej");
+        this.socket.emit("checkCode", { player: x, code: y });
+    }
 }
 export default Net;
