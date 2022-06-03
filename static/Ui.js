@@ -38,9 +38,6 @@ class Ui {
             console.log(document.getElementById("code").value.toString());
             console.log(game.Levelone.answer);
             net.checkCode(game.side, document.getElementById("code").value.toString());
-            // game.controls.lock();
-            // document.getElementById("keypad").close();
-            // game.shown = true;
         });
         document.getElementById("closeKeypad").addEventListener("click", function () {
             game.controls.lock();

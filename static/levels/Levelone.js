@@ -1,7 +1,9 @@
 import { GLTFLoader } from "GLTFLoader";
 import Doors from "../Doors.js";
+import { FontLoader, Font } from "FontLoader";
+import { TextGeometry } from "TextGeometry";
 class Levelone {
-    constructor(positions, scene, clickable, socket) {
+    constructor(positions, scene, clickable, socket, doors) {
         this.keypadOne;
         this.keypadTwo;
         this.code = "";
@@ -14,6 +16,28 @@ class Levelone {
         this.hitboxTwo = this.hitboxOne.clone();
         this.doors1 = new Doors(-203, 15, -70, 1);
         this.doors2 = new Doors(-203, 15, -170, 2);
+        doors.push(this.doors1, this.doors2);
+
+        // const geometry2 = new THREE.BoxGeometry(10, 10, 40);
+        // const material2 = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+        // this.shelf1 = new THREE.Mesh(geometry2, material2);
+        // this.shelf1.position.set(-45, 5, -90);
+        // scene.add(this.shelf1)
+        const loader = new FontLoader();
+
+        loader.load("https://threejs.org/examples/fonts/helvetiker_regular.typeface.json", function (font) {
+            const geometry = new TextGeometry("Hello three.js!", {
+                font: font,
+                size: 80,
+                height: 5,
+                curveSegments: 12,
+                bevelEnabled: true,
+                bevelThickness: 10,
+                bevelSize: 8,
+                bevelOffset: 0,
+                bevelSegments: 5,
+            });
+        });
         loaderer.load("../models/keypad/scene.gltf", (gltf) => {
             gltf.scene.traverse((c) => {
                 c.castShadow = true;

@@ -33,7 +33,7 @@ class Game {
         this.canClick = false;
         this.clickObject = null;
         this.shown = true;
-
+        this.doors = [];
         this.prevTime = performance.now();
         this.velocity = new THREE.Vector3();
         this.direction = new THREE.Vector3();
@@ -79,8 +79,8 @@ class Game {
 
         this.prsrplate = new PressurePlate(-80, -50);
         this.objects.push(this.prsrplate);
-        this.scene.add(this.prsrplate);         // hitbox
-        this.scene.add(this.prsrplate.plate);   // texturka
+        this.scene.add(this.prsrplate); // hitbox
+        this.scene.add(this.prsrplate.plate); // texturka
 
         this.plate = new Spikes(-60, -50);
         this.objects.push(this.plate);
@@ -142,7 +142,8 @@ class Game {
                     this.positions = data.positions;
                 } // dane odpowiedzi z serwera
             );
-        this.Levelone = new Levelone(this.positions, this.scene, this.clickable, this.socket);
+
+        this.Levelone = new Levelone(this.positions, this.scene, this.clickable, this.socket, this.doors);
         this.LevelThree = new LevelThree(this.positions, this.scene, this.objects, this.socket);
 
         this.allWalls = [];
@@ -298,6 +299,9 @@ class Game {
             for (let j = 0; j < this.allWalls[i].children.length; j++) {
                 if (this.detectCollisionCubes(this.player, this.allWalls[i].children[j])) return true;
             }
+        }
+        for (let i = 0; i < this.doors.length; i++) {
+            if (this.detectCollisionCubes(this.player, this.doors[i])) return true;
         }
         return false;
     }
