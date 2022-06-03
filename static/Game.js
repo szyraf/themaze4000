@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "GLTFLoader";
 import Net from "./Net.js";
 import Levelone from "./levels/Levelone.js";
+import LevelThree from "./levels/LevelThree.js";
 import Ui from "./Ui.js";
 
 class Game {
@@ -28,6 +29,7 @@ class Game {
         this.oldYAngle;
         this.clickable = [];
         this.Levelone;
+        this.LevelThree;
         this.canClick = false;
         this.clickObject = null;
         this.shown = true;
@@ -77,8 +79,8 @@ class Game {
 
         this.prsrplate = new PressurePlate(-80, -50);
         this.objects.push(this.prsrplate);
-        this.scene.add(this.prsrplate);
-        this.scene.add(this.prsrplate.plate);
+        this.scene.add(this.prsrplate);         // hitbox
+        this.scene.add(this.prsrplate.plate);   // texturka
 
         this.plate = new Spikes(-60, -50);
         this.objects.push(this.plate);
@@ -141,6 +143,7 @@ class Game {
                 } // dane odpowiedzi z serwera
             );
         this.Levelone = new Levelone(this.positions, this.scene, this.clickable, this.socket);
+        this.LevelThree = new LevelThree(this.positions, this.scene, this.objects, this.socket);
 
         this.allWalls = [];
         for (let i = 0; i < 4; i++) {
