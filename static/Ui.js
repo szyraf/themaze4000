@@ -24,6 +24,12 @@ class Ui {
             document.getElementById("instructions").style.display = "";
             document.getElementById("kropka").style.display = "none";
             game.shown = false;
+            game.moveForward = false;
+            game.moveLeft = false;
+            game.moveBackward = false;
+            game.moveRight = false;
+            game.isSpace = false;
+            game.sprint = 1;
         });
         document.getElementById("code").addEventListener("focus", function () {
             game.controls.unlock();

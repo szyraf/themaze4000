@@ -80,17 +80,11 @@ class PointerLockControls extends THREE.EventDispatcher {
 
         this.getObject = function () {
             // retaining this method for backward compatibility
-
             return camera;
         };
 
         this.getDirection = function () {
-            //const direction = new THREE.Vector3(0, 0, -1);
             return _euler.setFromQuaternion(camera.quaternion);
-
-            // return function (v) {
-            //     return v.copy(direction).applyQuaternion(camera.quaternion);
-            // };
         };
 
         this.moveForward = function (distance) {
