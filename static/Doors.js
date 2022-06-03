@@ -10,12 +10,13 @@ class Doors extends THREE.Mesh {
             visible: true,
             map: new THREE.TextureLoader().load("./textures/doors.jpg"),
         });
-        this.rotation.y = 1.5 * Math.PI;
+        this.rotation.y = 0.5 * Math.PI;
         this.uid = id;
+        this.move = 30;
     }
     open() {
         new TWEEN.Tween(this.position) // co
-            .to({ y: this.position.y + 30 }, 100) // do jakiej pozycji, w jakim czasie
+            .to({ y: this.position.y + this.move }, 100) // do jakiej pozycji, w jakim czasie
             .repeat(0) // liczba powtórzeń
             .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
             .onUpdate(() => {})
@@ -24,7 +25,7 @@ class Doors extends THREE.Mesh {
     }
     close() {
         new TWEEN.Tween(this.position) // co
-            .to({ y: this.position.y - 30 }, 300) // do jakiej pozycji, w jakim czasie
+            .to({ y: this.position.y - this.move }, 300) // do jakiej pozycji, w jakim czasie
             .repeat(0) // liczba powtórzeń
             .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
             .onUpdate(() => {})
