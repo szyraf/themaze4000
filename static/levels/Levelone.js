@@ -12,7 +12,7 @@ class Levelone {
         this.hitboxOne = new THREE.Mesh(geometry, material);
         this.hitboxOne.name = "keypad";
         this.hitboxTwo = this.hitboxOne.clone();
-        this.doors1 = new Doors(-50, 10, -90, 1);
+        this.doors1 = new Doors(-203, 15, -70, 1);
         loaderer.load("../models/keypad/scene.gltf", (gltf) => {
             gltf.scene.traverse((c) => {
                 c.castShadow = true;
@@ -38,6 +38,7 @@ class Levelone {
         });
         socket.on("openLevelOneDoors", (x) => {
             console.log(x);
+            this.doors1.open();
         });
     }
     setCodes(code, answer) {

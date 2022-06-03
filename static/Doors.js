@@ -13,6 +13,24 @@ class Doors extends THREE.Mesh {
         this.rotation.y = 1.5 * Math.PI;
         this.uid = id;
     }
+    open() {
+        new TWEEN.Tween(this.position) // co
+            .to({ y: this.position.y + 30 }, 100) // do jakiej pozycji, w jakim czasie
+            .repeat(0) // liczba powtórzeń
+            .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
+            .onUpdate(() => {})
+            .onComplete(() => {}) // funkcja po zakończeniu animacji
+            .start();
+    }
+    close() {
+        new TWEEN.Tween(this.position) // co
+            .to({ y: this.position.y - 30 }, 300) // do jakiej pozycji, w jakim czasie
+            .repeat(0) // liczba powtórzeń
+            .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
+            .onUpdate(() => {})
+            .onComplete(() => {}) // funkcja po zakończeniu animacji
+            .start();
+    }
 }
 
 export default Doors;
