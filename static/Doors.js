@@ -16,7 +16,7 @@ class Doors extends THREE.Mesh {
     }
     open() {
         new TWEEN.Tween(this.position) // co
-            .to({ y: this.position.y + this.move }, 100) // do jakiej pozycji, w jakim czasie
+            .to({ y: this.position.y + this.move }, 200) // do jakiej pozycji, w jakim czasie
             .repeat(0) // liczba powtórzeń
             .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
             .onUpdate(() => {})
@@ -25,7 +25,7 @@ class Doors extends THREE.Mesh {
     }
     close() {
         new TWEEN.Tween(this.position) // co
-            .to({ y: this.position.y - this.move }, 300) // do jakiej pozycji, w jakim czasie
+            .to({ y: this.position.y - this.move }, 200) // do jakiej pozycji, w jakim czasie
             .repeat(0) // liczba powtórzeń
             .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
             .onUpdate(() => {})

@@ -13,7 +13,7 @@ class Levelone {
         this.hitboxOne.name = "keypad";
         this.hitboxTwo = this.hitboxOne.clone();
         this.doors1 = new Doors(-203, 15, -70, 1);
-        this.doors2 = new Doors(-203, 15, -150, 1);
+        this.doors2 = new Doors(-203, 15, -170, 1);
         loaderer.load("../models/keypad/scene.gltf", (gltf) => {
             gltf.scene.traverse((c) => {
                 c.castShadow = true;
@@ -41,7 +41,7 @@ class Levelone {
         socket.on("openLevelOneDoors", (x) => {
             console.log(x);
             if (x == 1) this.doors1.open();
-            else this.doors1.open();
+            else this.doors2.open();
         });
     }
     setCodes(code, answer) {
