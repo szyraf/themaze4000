@@ -48,6 +48,13 @@ class Ui {
     }
     static killModal() {
         document.getElementById("loginScreen").close();
+        //console.log("aaaaaaaaaaaa");
+        // game.moveForward = false;
+        // game.moveLeft = false;
+        // game.moveBackward = false;
+        // game.moveRight = false;
+        // game.isSpace = false;
+        // game.sprint = 1;
     }
     static cantLog() {
         document.getElementById("header").innerText = "Za dużo użytkowników, nie można się zalogować";

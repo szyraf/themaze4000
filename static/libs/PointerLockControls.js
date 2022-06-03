@@ -116,6 +116,7 @@ class PointerLockControls extends THREE.EventDispatcher {
 
         this.unlock = function () {
             scope.domElement.ownerDocument.exitPointerLock();
+            //document.exitPointerLock();
         };
 
         this.connect();

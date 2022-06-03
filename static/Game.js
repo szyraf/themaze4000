@@ -48,6 +48,7 @@ class Game {
 
         document.addEventListener("keydown", this.onKeyDown);
         document.addEventListener("keyup", this.onKeyUp);
+
         this.raycasterForMouse = new THREE.Raycaster();
         this.mouseVector = new THREE.Vector2();
         this.raycaster = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, 1, 0), -3.5, 10);
@@ -60,13 +61,10 @@ class Game {
         });
 
         this.boxGeomeplayer = new THREE.CylinderGeometry(3.5, 3.5, 7, 100);
-
         this.player = new THREE.Mesh(this.boxGeomeplayer, this.boxMaterial);
-
         this.scene.add(this.player);
 
         this.secondPlayer = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), this.boxMaterial);
-
         this.scene.add(this.secondPlayer);
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -93,7 +91,6 @@ class Game {
         this.scene.add(this.plates.plate);
 
         this.board = new Playground();
-        this.scene.add(this.board.Object3d);
         this.scene.add(this.board.floor);
         this.side = 0;
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
@@ -115,9 +112,11 @@ class Game {
                 Ui.smallerKropka();
             }
         });
+
         window.addEventListener("mousedown", (e) => {
             this.clickAnObject();
         });
+
         this.init();
     }
 
@@ -132,6 +131,7 @@ class Game {
             }
         }
     }
+
     async init() {
         await fetch("/positions", { method: "post" }) // fetch
             .then((response) => response.json())
@@ -141,39 +141,77 @@ class Game {
                 } // dane odpowiedzi z serwera
             );
         this.Levelone = new Levelone(this.positions, this.scene, this.clickable);
-        let loader = new THREE.ObjectLoader();
-        this.walls = await loader.loadAsync("./scene.json");
-        this.walls.children.forEach((el) => {
-            if (el.name != "szyba") {
-                // x => z, y
-                // y => x, z
-                // z => x, y
 
-                let texture = new THREE.TextureLoader().load("./textures/wall.png");
-                texture.wrapS = THREE.RepeatWrapping;
-                texture.wrapT = THREE.RepeatWrapping;
+        this.allWalls = []
+        for (let i = 0; i < 4; i++) {
+            let loader = new THREE.ObjectLoader();
+            this.walls = await loader.loadAsync("./scene.json");
+            this.walls.children.forEach((el) => {
+                if (el.name != "szyba") {
+                    let texture = new THREE.TextureLoader().load("./textures/wall.png");
+                    texture.wrapS = THREE.RepeatWrapping;
+                    texture.wrapT = THREE.RepeatWrapping;
 
-                let tab = [];
+                    let tab = [];
+                    if (el.scale.x == 0.01) {
+                        tab = [el.scale.z, el.scale.y];
+                    } 
+                    else if (el.scale.y == 0.01) {
+                        tab = [el.scale.x, el.scale.z];
+                    } 
+                    else if (el.scale.z == 0.01) {
+                        tab = [el.scale.x, el.scale.y];
+                    }
 
-                if (el.scale.x == 0.01) {
-                    tab = [el.scale.z, el.scale.y];
-                } else if (el.scale.y == 0.01) {
-                    tab = [el.scale.x, el.scale.z];
-                } else if (el.scale.z == 0.01) {
-                    tab = [el.scale.x, el.scale.y];
+                    texture.repeat.set(tab[0] / 20 / 2, tab[1] / 20 / 2);
+                    el.material.emissive.setHex(0x000000);
+                    el.material.map = texture;
+                    el.material.needsUpdate = true;
                 }
+            });
+            this.walls.position.x = - i * 20 * 12;
+            this.scene.add(this.walls);
+            this.allWalls.push(this.walls)
 
-                texture.repeat.set(tab[0] / 20 / 2, tab[1] / 20 / 2);
-                el.material.emissive.setHex(0x000000);
-                el.material.map = texture;
-                el.material.needsUpdate = true;
+            // levels
+            loader = new THREE.ObjectLoader();
+            if(i == 0 || i == 3) {
+                this.walls = await loader.loadAsync("./level" + (i + 1) + ".json");
+                this.walls.children.forEach((el) => {
+                    if (el.name != "szyba") {
+                        let texture = new THREE.TextureLoader().load("./textures/wall.png");
+                        texture.wrapS = THREE.RepeatWrapping;
+                        texture.wrapT = THREE.RepeatWrapping;
+
+                        let tab = [];
+                        if (el.scale.x == 0.01) {
+                            tab = [el.scale.z, el.scale.y];
+                        } 
+                        else if (el.scale.y == 0.01) {
+                            tab = [el.scale.x, el.scale.z];
+                        } 
+                        else if (el.scale.z == 0.01) {
+                            tab = [el.scale.x, el.scale.y];
+                        }
+
+                        texture.repeat.set(tab[0] / 20 / 2, tab[1] / 20 / 2);
+                        el.material.emissive.setHex(0x000000);
+                        el.material.map = texture;
+                        el.material.needsUpdate = true;
+                    }
+                });
+                this.walls.position.x = - i * 20 * 12;
+                this.scene.add(this.walls);
+                this.allWalls.push(this.walls)
             }
-        });
-        this.scene.add(this.walls);
+        }
+
         this.render();
     }
 
     onKeyDown = (event) => {
+        console.log("DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD");
+        console.log(event.code);
         switch (event.code) {
             case "ArrowUp":
             case "KeyW":
@@ -207,6 +245,8 @@ class Game {
     };
 
     onKeyUp = (event) => {
+        console.log("UUUUUUUUUUUUUUUUUUUUUUUUUUUUU");
+        console.log(event.code);
         switch (event.code) {
             case "ArrowUp":
             case "KeyW":
@@ -259,11 +299,14 @@ class Game {
     };
 
     isOnObject() {
-        for (let i = 0; i < this.walls.children.length; i++) {
-            if (this.detectCollisionCubes(this.player, this.walls.children[i])) return true;
+        for (let i = 0; i < this.allWalls.length; i++) {
+            for (let j = 0; j < this.allWalls[i].children.length; j++) {
+                if (this.detectCollisionCubes(this.player, this.allWalls[i].children[j])) return true;
+            }
         }
         return false;
     }
+
     logged = (x) => {
         this.side = x.player;
         if (x.player == 1) {
@@ -279,6 +322,7 @@ class Game {
         this.Levelone.setCodes(x.code, x.answer);
         console.log(this.player.position);
     };
+
     moveScnd = (pos) => {
         this.secondPlayer.position.set(pos.x, pos.y, pos.z);
         this.secondPlayer.rotation.y = pos.rot;
