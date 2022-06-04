@@ -104,7 +104,7 @@ class Game {
             this.raycasterForMouse.setFromCamera(this.mouseVector, this.camera);
 
             const intersects = this.raycasterForMouse.intersectObjects(this.clickable);
-            if (intersects.length > 0 && intersects[0].distance < 4) {
+            if (intersects.length > 0 && intersects[0].distance < 10) {
                 this.canClick = true;
                 this.clickObject = intersects[0].object;
                 Ui.biggerKropka();

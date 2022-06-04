@@ -102,7 +102,7 @@ class Levelone {
             });
 
             this.codeText = new THREE.Mesh(geometry2, material2);
-            this.codeText.position.set(1, 20, -150);
+            this.codeText.position.set(1, 20, -140);
             this.codeText.rotation.y = (3 * Math.PI) / 2;
             this.scene.add(this.codeText);
         });
