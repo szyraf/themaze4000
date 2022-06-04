@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "GLTFLoader";
 import Net from "./Net.js";
 import Levelone from "./levels/Levelone.js";
+import Leveltwo from "./levels/Leveltwo.js";
 import LevelThree from "./levels/LevelThree.js";
 import Ui from "./Ui.js";
 
@@ -29,6 +30,7 @@ class Game {
         this.oldYAngle;
         this.clickable = [];
         this.Levelone;
+        this.Leveltwo;
         this.LevelThree;
         this.canClick = false;
         this.clickObject = null;
@@ -76,21 +78,6 @@ class Game {
         document.body.appendChild(this.renderer.domElement);
 
         window.addEventListener("resize", this.onWindowResize);
-
-        this.prsrplate = new PressurePlate(-80, -50);
-        this.objects.push(this.prsrplate);
-        this.scene.add(this.prsrplate); // hitbox
-        this.scene.add(this.prsrplate.plate); // texturka
-
-        this.plate = new Spikes(-60, -50);
-        this.objects.push(this.plate);
-        this.scene.add(this.plate);
-        this.scene.add(this.plate.plate);
-
-        this.plates = new SafeSpikes(-100, -50);
-        this.objects.push(this.plates);
-        this.scene.add(this.plates);
-        this.scene.add(this.plates.plate);
 
         this.board = new Playground();
         this.scene.add(this.board.floor);
@@ -147,6 +134,15 @@ class Game {
             );
 
         this.Levelone = new Levelone(this.positions, this.scene, this.clickable, this.socket, this.doors);
+        this.Leveltwo = new Leveltwo(
+            this.positions,
+            this.scene,
+            this.socket,
+            this.doors,
+            this.objects,
+            this.player,
+            this.camera
+        );
         this.LevelThree = new LevelThree(this.positions, this.scene, this.objects, this.socket);
 
         this.allWalls = [];
@@ -402,11 +398,6 @@ class Game {
             const intersections = this.raycaster.intersectObjects(this.objects, false);
             if (intersections.length > 0) {
                 intersections[0].object.onTouch();
-                if (intersections[0].object.name == "spikesLethal") {
-                    console.log(intersections[0].object);
-                    this.camera.position.set(-40, 0, -50);
-                    this.player.position.set(-40, 0, -50);
-                }
             }
 
             this.controls.getObject().position.y += this.velocity.y * deltaNoSprint; // new behavior

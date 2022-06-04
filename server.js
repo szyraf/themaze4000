@@ -68,6 +68,9 @@ io.on("connection", (socket) => {
     socket.on("move", (position) => {
         socket.broadcast.emit("moveScnd", position);
     });
+    socket.on("spikes", (id) => {
+        io.emit("spikes", id);
+    });
     socket.on("reset", (socket) => {
         base.update({ name: "users" }, { $set: { players: [] } }, function (err, newDoc) {});
         // base.update(

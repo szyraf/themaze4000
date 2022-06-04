@@ -4,12 +4,14 @@ import { FontLoader, Font } from "FontLoader";
 import { TextGeometry } from "TextGeometry";
 class Levelone {
     constructor(positions, scene, clickable, socket, doors) {
+        this.codePos = positions.levelone.code;
         this.keypadOne;
         this.keypadTwo;
         this.code = "";
         this.answer = "";
         this.codeText;
         this.lookandsay;
+        this.hint;
         this.loader = new FontLoader();
         const loaderer = new GLTFLoader();
         const geometry = new THREE.BoxGeometry(3, 3, 2);
@@ -17,8 +19,18 @@ class Levelone {
         this.hitboxOne = new THREE.Mesh(geometry, material);
         this.hitboxOne.name = "keypad";
         this.hitboxTwo = this.hitboxOne.clone();
-        this.doors1 = new Doors(-203, 15, -70, 1);
-        this.doors2 = new Doors(-203, 15, -170, 2);
+        this.doors1 = new Doors(
+            positions.levelone.doors1.x,
+            positions.levelone.doors1.y,
+            positions.levelone.doors1.z,
+            1
+        );
+        this.doors2 = new Doors(
+            positions.levelone.doors2.x,
+            positions.levelone.doors2.y,
+            positions.levelone.doors2.z,
+            2
+        );
         this.shown = false;
         this.scene = scene;
         doors.push(this.doors1, this.doors2);
@@ -39,10 +51,26 @@ class Levelone {
                 curveSegments: 12,
             });
 
+            const geometry5 = new TextGeometry("Hint: 2111311 => 12 31 13 21", {
+                font: font,
+                size: 5,
+                height: 1,
+                curveSegments: 12,
+            });
+
             this.lookandsay = new THREE.Mesh(geometry4, material2);
-            this.lookandsay.position.set(0, 10, -140);
+            this.lookandsay.position.set(
+                positions.levelone.looksay.x,
+                positions.levelone.looksay.y,
+                positions.levelone.looksay.z
+            );
             this.lookandsay.rotation.y = (3 * Math.PI) / 2;
             this.lookandsay.name = "look";
+            this.hint = new THREE.Mesh(geometry5, material2);
+            this.hint.position.set(positions.levelone.hint.x, positions.levelone.hint.y, positions.levelone.hint.z);
+            this.hint.rotation.x = Math.PI / 2;
+            this.hint.rotation.z = (3 * Math.PI) / 2;
+            scene.add(this.hint);
             scene.add(this.lookandsay);
         });
         loaderer.load("../models/keypad/scene.gltf", (gltf) => {
@@ -84,6 +112,13 @@ class Levelone {
                     .onUpdate(() => {})
                     .onComplete(() => {}) // funkcja po zakończeniu animacji
                     .start();
+                new TWEEN.Tween(this.hint.position) // co
+                    .to({ y: this.hint.position.y - 1 }, 400) // do jakiej pozycji, w jakim czasie
+                    .repeat(0) // liczba powtórzeń
+                    .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
+                    .onUpdate(() => {})
+                    .onComplete(() => {}) // funkcja po zakończeniu animacji
+                    .start();
 
                 this.shown = true;
             }
@@ -102,7 +137,7 @@ class Levelone {
             });
 
             this.codeText = new THREE.Mesh(geometry2, material2);
-            this.codeText.position.set(1, 20, -140);
+            this.codeText.position.set(this.codePos.x, this.codePos.y, this.codePos.z);
             this.codeText.rotation.y = (3 * Math.PI) / 2;
             this.scene.add(this.codeText);
         });

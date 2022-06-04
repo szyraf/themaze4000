@@ -1,28 +1,31 @@
 import PressurePlate from "./PressurePlate.js";
 class Spikes extends PressurePlate {
-    constructor(x, z) {
+    constructor(x, z, material2, player, camera, position, socket) {
         super(x, z);
+        this.player = player;
+        this.camera = camera;
+        this.pos = position;
+        this.socket = socket;
+        //this.material.visible = true;
+        this.material.color.setHex(0xff0000);
+        this.scale.x = 1.428;
+        this.scale.z = 1.428;
         let spikes = new THREE.Object3D();
-        let texture = new THREE.TextureLoader().load("./textures/spikes.jpg");
-        const geometry = new THREE.BoxGeometry(0.5, 15, 0.5);
-        const material = new THREE.MeshBasicMaterial({
-            side: THREE.DoubleSide,
-            wireframe: false,
-            transparent: true,
-            opacity: 1,
-            map: texture,
-        });
+
+        const geometry = new THREE.BoxGeometry(0.75, 15, 0.75);
+        const material = material2;
+
         const spike1 = new THREE.Mesh(geometry, material);
         const spike2 = new THREE.Mesh(geometry, material);
         const spike3 = new THREE.Mesh(geometry, material);
         const spike4 = new THREE.Mesh(geometry, material);
         const spike5 = new THREE.Mesh(geometry, material);
 
-        spike1.position.set(-2, 0, 2);
-        spike2.position.set(2, 0, 2);
+        spike1.position.set(-3, 0, 3);
+        spike2.position.set(3, 0, 3);
         spike3.position.set(0, 0, 0);
-        spike4.position.set(2, 0, -2);
-        spike5.position.set(-2, 0, -2);
+        spike4.position.set(3, 0, -3);
+        spike5.position.set(-3, 0, -3);
 
         spikes.add(spike1);
         spikes.add(spike2);
@@ -36,7 +39,7 @@ class Spikes extends PressurePlate {
         this.didTouch = false;
         this.name = "spikesLethal";
     }
-    onTouch() {
+    releaseSpikes() {
         if (!this.didTouch) {
             this.didTouch = true;
 
@@ -46,6 +49,8 @@ class Spikes extends PressurePlate {
                 .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
                 .onUpdate(() => {})
                 .onComplete(() => {
+                    this.player.position.set(this.pos.x, 10, this.pos.z);
+                    this.camera.position.set(this.pos.x, 10, this.pos.z);
                     new TWEEN.Tween(this.plate.position) // co
                         .to({ y: -5 }, 300) // do jakiej pozycji, w jakim czasie
                         .repeat(0) // liczba powtórzeń
@@ -58,6 +63,9 @@ class Spikes extends PressurePlate {
                 }) // funkcja po zakończeniu animacji
                 .start();
         }
+    }
+    onTouch() {
+        this.socket.emit("spikes", this.id);
     }
 }
 export default Spikes;
