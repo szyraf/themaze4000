@@ -121,12 +121,9 @@ class LevelThree {
                 this.camera.rotation.z = 2.1817160592168383;
             }
         });
-        
-
-
     }
 
-    setCodes(side) {
+    setSide(side) {
         this.side = side
     }
 }
