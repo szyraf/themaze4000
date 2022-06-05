@@ -1,5 +1,5 @@
 {"name":"levelTwoDoors","open":0,"_id":"JTt1HgjIUS049w6i"}
-{"name":"position","positions":{"keypad1":{"x":-200,"y":10,"z":-90},"keypad2":{"x":-200,"y":10,"z":-190},"p1":{"x":-480,"y":0,"z":-70},"p2":{"x":-480,"y":0,"z":-170},"leveltwo":{"doors1":{"x":-443,"y":15,"z":-70},"doors2":{"x":-443,"y":15,"z":-170}},"levelone":{"doors1":{"x":-203,"y":15,"z":-70},"doors2":{"x":-203,"y":15,"z":-170},"looksay":{"x":0,"y":10,"z":-140},"code":{"x":1,"y":20,"z":-140},"hint":{"x":-100,"y":61,"z":-80}}},"_id":"a6SqAPkkeJDl9px2"}
+{"name":"position","positions":{"keypad1":{"x":-200,"y":10,"z":-90},"keypad2":{"x":-200,"y":10,"z":-190},"p1":{"x":-40,"y":0,"z":-70},"p2":{"x":-40,"y":0,"z":-170},"leveltwo":{"doors1":{"x":-443,"y":15,"z":-70},"doors2":{"x":-443,"y":15,"z":-170}},"levelone":{"doors1":{"x":-203,"y":15,"z":-70},"doors2":{"x":-203,"y":15,"z":-170},"looksay":{"x":0,"y":10,"z":-140},"code":{"x":1,"y":20,"z":-140},"hint":{"x":-100,"y":61,"z":-80}}},"_id":"a6SqAPkkeJDl9px2"}
 {"name":"codes","player":1,"code":"3123231231","answer":"13111213121311121311","_id":"gKVve1CV0CO1LBjK"}
 {"name":"codes","player":2,"code":"2221112323","answer":"323112131213","_id":"pbkMZkvTRXHc8bGF"}
 {"name":"users","players":["aaa"],"_id":"rc9gQNoykpmIsXBA"}
