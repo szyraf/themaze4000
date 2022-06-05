@@ -93,6 +93,18 @@ io.on("connection", (socket) => {
             }
         });
     });
+    socket.on("openLevelThreeDoors", () => {
+        base.findOne({ name: "levelThreeDoors" }, function (err, doc) {
+            let open = doc.open;
+            open++;
+            console.log(open);
+            if (open == 2) {
+                io.emit("openLevelThreeDoors");
+            } else {
+                base.update({ name: "levelThreeDoors" }, { $set: { open: open } }, function (err, newDoc) {});
+            }
+        });
+    });
     socket.on("reset", (socket) => {
         base.update({ name: "users" }, { $set: { players: [] } }, function (err, newDoc) {});
         // base.update(
@@ -113,6 +125,7 @@ io.on("connection", (socket) => {
         //         console.log(newDoc);
         //     }
         // );
+        base.update({ name: "levelThreeDoors" }, { $set: { open: 0 } }, function (err, newDoc) {});
         base.update({ name: "levelTwoDoors" }, { $set: { open: 0 } }, function (err, newDoc) {});
         Math.floor(Math.random() * (3 - 1)) + 1;
         let code1 = "";
@@ -159,8 +172,7 @@ io.on("connection", (socket) => {
         });
         base.update({ name: "codes", player: 1 }, { $set: { code: code1, answer: answer1 } });
         base.update({ name: "codes", player: 2 }, { $set: { code: code2, answer: answer2 } });
-        console.log(answer1);
-        console.log(answer2);
+        io.emit("hardReset");
 
         console.log("zresetowano");
     });

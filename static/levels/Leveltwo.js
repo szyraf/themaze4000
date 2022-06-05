@@ -6,34 +6,12 @@ import DoorOpeningPlate from "../DoorOpeningPlate.js";
 class Leveltwo {
     constructor(positions, scene, socket, doors, objects, player, camera) {
         let map1 = {
-            map: [
-                [0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-                [0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-                [0, 1, 1, 1, 1, 1, 1, 0, 1, 0],
-                [0, 1, 0, 0, 0, 1, 0, 0, 1, 0],
-                [0, 1, 0, 1, 1, 1, 0, 0, 1, 0],
-                [0, 1, 0, 1, 0, 0, 0, 0, 1, 0],
-                [0, 1, 0, 1, 0, 0, 0, 0, 1, 0],
-                [0, 1, 0, 1, 1, 1, 1, 1, 1, 1],
-                [0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-                [0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-            ],
-            side: { x: -250, z: -70 },
+            map: positions.leveltwo.map1,
+            side: positions.leveltwo.side1,
         };
         let map2 = {
-            map: [
-                [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-                [0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-                [0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-                [0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-                [0, 1, 1, 1, 1, 1, 1, 0, 0, 1],
-                [0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
-                [1, 1, 1, 0, 0, 1, 1, 1, 1, 1],
-                [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-            ],
-            side: { x: -250, z: -170 },
+            map: positions.leveltwo.map2,
+            side: positions.leveltwo.side2,
         };
         this.doors1 = new Doors(
             positions.leveltwo.doors1.x,
@@ -59,8 +37,16 @@ class Leveltwo {
         this.positions = positions;
         this.spikeContainer1 = new THREE.Object3D();
         this.spikeContainer2 = new THREE.Object3D();
-        this.spikeContainer1.position.set(-340, 0, -70);
-        this.spikeContainer2.position.set(-340, 0, -170);
+        this.spikeContainer1.position.set(
+            positions.leveltwo.spikeContainer1.x,
+            positions.leveltwo.spikeContainer1.y,
+            positions.leveltwo.spikeContainer1.z
+        );
+        this.spikeContainer2.position.set(
+            positions.leveltwo.spikeContainer2.x,
+            positions.leveltwo.spikeContainer2.y,
+            positions.leveltwo.spikeContainer2.z
+        );
         scene.add(this.spikeContainer1);
         scene.add(this.spikeContainer2);
         this.generateSpikes(this.spikeContainer1, map1);
@@ -81,16 +67,26 @@ class Leveltwo {
             transparent: true,
         });
         this.map1 = new THREE.Mesh(geometry, material);
-        this.map1.position.set(-340, 59, -70);
+        this.map1.position.set(positions.leveltwo.map1l.x, positions.leveltwo.map1l.y, positions.leveltwo.map1l.z);
         this.map1.rotation.y = Math.PI / 2;
         scene.add(this.map1);
         this.map2 = new THREE.Mesh(geometry, material2);
-        this.map2.position.set(-340, 59, -170);
+        this.map2.position.set(positions.leveltwo.map2l.x, positions.leveltwo.map2l.y, positions.leveltwo.map2l.z);
         this.map2.rotation.y = Math.PI / 2;
         scene.add(this.map2);
 
-        this.plate1 = new DoorOpeningPlate(-420, -70, "openLevelTwoDoors", socket);
-        this.plate2 = new DoorOpeningPlate(-420, -170, "openLevelTwoDoors", socket);
+        this.plate1 = new DoorOpeningPlate(
+            positions.leveltwo.plate1.x,
+            positions.leveltwo.plate1.z,
+            "openLevelTwoDoors",
+            socket
+        );
+        this.plate2 = new DoorOpeningPlate(
+            positions.leveltwo.plate2.x,
+            positions.leveltwo.plate2.z,
+            "openLevelTwoDoors",
+            socket
+        );
 
         scene.add(this.plate1);
         scene.add(this.plate1.plate);

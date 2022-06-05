@@ -205,7 +205,8 @@ class Game {
             this.socket,
             this.gates,
             this.player,
-            this.camera
+            this.camera,
+            this.doors
         );
 
         this.allWalls = [];
@@ -389,7 +390,7 @@ class Game {
 
         this.Levelone.setCodes(x.code, x.answer);
         this.Leveltwo.setMap(x.player);
-        this.LevelThree.setSide(this.side)
+        this.LevelThree.setSide(this.side);
     };
 
     moveScnd = (pos) => {

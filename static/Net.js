@@ -15,7 +15,10 @@ class Net {
         this.socket.on("moveScnd", function (position) {
             game.moveScnd(position);
         });
-        socket.on("openLevelOneDoors", (x) => {
+        this.socket.on("hardReset", () => {
+            window.location.reload();
+        });
+        this.socket.on("openLevelOneDoors", (x) => {
             game.controls.lock();
             document.getElementById("keypad").close();
             game.shown = true;
