@@ -46,7 +46,15 @@ class Game {
         this.gatesToClose;
 
         this.secondPlayer;
+        this.secondPlayerOldX;
+        this.secondPlayerOldZ;
+        this.secondPlayerSprint = false;
+
         this.mixer;
+        this.mixer2;
+        this.mixer3;
+        this.mixer4;
+
         this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
         this.camera.position.y = 10;
 
@@ -76,6 +84,16 @@ class Game {
 
         this.secondPlayer = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), this.boxMaterial);
 
+
+        this.narutoAnimation;   // animation 1
+        this.jumpAnimation;     // animation 2
+        this.stayAnimation;     // animation 3
+        this.slowrunAnimation;  // animation 4
+
+        this.lastAnimation = 3;
+
+
+
         const loader = new FBXLoader();
         loader.setPath("./models/player/");
         loader.load("ybot.fbx", (fbx) => {
@@ -86,13 +104,26 @@ class Game {
             console.log(fbx);
             const anim = new FBXLoader();
             anim.setPath("./models/player/");
-            anim.load("Slow_Run.fbx", (anim) => {
+            anim.load("Naruto.fbx", (anim) => {
                 this.mixer = new THREE.AnimationMixer(fbx);
-                const idle = this.mixer.clipAction(anim.animations[0]);
-                idle.play();
+                this.narutoAnimation = this.mixer.clipAction(anim.animations[0]);
             });
+            anim.load("Jump.fbx", (anim) => {
+                this.mixer2 = new THREE.AnimationMixer(fbx);
+                this.jumpAnimation = this.mixer2.clipAction(anim.animations[0]);
+            });
+            anim.load("Stay.fbx", (anim) => {
+                this.mixer3 = new THREE.AnimationMixer(fbx);
+                this.stayAnimation = this.mixer3.clipAction(anim.animations[0]);
+                this.stayAnimation.play()
+            });
+            anim.load("Slow_Run.fbx", (anim) => {
+                this.mixer4 = new THREE.AnimationMixer(fbx);
+                this.slowrunAnimation = this.mixer4.clipAction(anim.animations[0]);
+            });
+
             this.secondPlayer = fbx;
-            this.scene.add(this.secondPlayer);
+            this.scene.add(this.secondPlayer); 
         });
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -364,7 +395,46 @@ class Game {
     moveScnd = (pos) => {
         this.secondPlayer.position.set(pos.x, pos.y, pos.z);
         this.secondPlayer.rotation.y = pos.rot + Math.PI;
+        if (pos.player != this.side) {
+            this.secondPlayerSprint = pos.sprint
+        }
     };
+
+    animate = () => {
+        if (this.secondPlayer.position.y != 0) {
+            this.changeAnimation(2)
+        }
+        else if (this.secondPlayer.position.x != this.secondPlayerOldX || this.secondPlayer.position.z != this.secondPlayerOldZ) {
+            if (this.secondPlayerSprint) {
+                this.changeAnimation(1)
+            }
+            else {
+                this.changeAnimation(4)
+            }
+        }
+        else {
+            this.changeAnimation(3)
+        }
+
+        this.secondPlayerOldX = this.secondPlayer.position.x;
+        this.secondPlayerOldZ = this.secondPlayer.position.z;
+    }
+
+    whichAnimation = (anim) => {
+        if      (anim == 1) return this.narutoAnimation
+        else if (anim == 2) return this.jumpAnimation
+        else if (anim == 3) return this.stayAnimation
+        else if (anim == 4) return this.slowrunAnimation
+    }
+    
+    changeAnimation = (anim) => {
+        if (this.lastAnimation != anim) {
+            this.whichAnimation(this.lastAnimation).stop()
+            this.lastAnimation = anim
+            this.whichAnimation(this.lastAnimation).reset()
+            this.whichAnimation(this.lastAnimation).play()
+        }
+    }
 
     render = () => {
         requestAnimationFrame(this.render);
@@ -462,6 +532,11 @@ class Game {
                 this.canJump = true;
             }
             if (this.mixer) this.mixer.update(delta);
+            if (this.mixer2) this.mixer2.update(delta);
+            if (this.mixer3) this.mixer3.update(delta);
+            if (this.mixer4) this.mixer4.update(delta);
+
+            this.animate();
         }
 
         this.prevTime = time;
@@ -472,6 +547,7 @@ class Game {
             z: this.player.position.z,
             rot: this.playerRotationY,
             player: this.side,
+            sprint: this.sprint == 1.5
         });
 
         this.renderer.render(this.scene, this.camera);

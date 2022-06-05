@@ -18,7 +18,6 @@ class LevelThree {
             [-130, -50, 5, true],
             [-160, -20, 6, false],
             [-160, -80, 7, false],
-            
         ];
 
         this.gate;

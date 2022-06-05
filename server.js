@@ -80,6 +80,7 @@ io.on("connection", (socket) => {
     socket.on("kill3", (gate) => {
         io.emit("kill3", gate);
     });
+    
     socket.on("openLevelTwoDoors", () => {
         base.findOne({ name: "levelTwoDoors" }, function (err, doc) {
             let open = doc.open;
