@@ -80,6 +80,18 @@ io.on("connection", (socket) => {
     socket.on("kill3", (gate) => {
         io.emit("kill3", gate);
     });
+    socket.on("openLevelTwoDoors", () => {
+        base.findOne({ name: "levelTwoDoors" }, function (err, doc) {
+            let open = doc.open;
+            open++;
+            console.log(open);
+            if (open == 2) {
+                io.emit("openLevelTwoDoors");
+            } else {
+                base.update({ name: "levelTwoDoors" }, { $set: { open: open } }, function (err, newDoc) {});
+            }
+        });
+    });
     socket.on("reset", (socket) => {
         base.update({ name: "users" }, { $set: { players: [] } }, function (err, newDoc) {});
         // base.update(
@@ -100,6 +112,7 @@ io.on("connection", (socket) => {
         //         console.log(newDoc);
         //     }
         // );
+        base.update({ name: "levelTwoDoors" }, { $set: { open: 0 } }, function (err, newDoc) {});
         Math.floor(Math.random() * (3 - 1)) + 1;
         let code1 = "";
         let code2 = "";

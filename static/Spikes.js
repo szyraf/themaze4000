@@ -49,8 +49,7 @@ class Spikes extends PressurePlate {
                 .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
                 .onUpdate(() => {})
                 .onComplete(() => {
-                    this.player.position.set(this.pos.x, 10, this.pos.z);
-                    this.camera.position.set(this.pos.x, 10, this.pos.z);
+                    console.log(this.camera.rotation);
                     new TWEEN.Tween(this.plate.position) // co
                         .to({ y: -5 }, 300) // do jakiej pozycji, w jakim czasie
                         .repeat(0) // liczba powtórzeń
@@ -66,6 +65,11 @@ class Spikes extends PressurePlate {
     }
     onTouch() {
         this.socket.emit("spikes", this.id);
+        this.player.position.set(this.pos.x, 10, this.pos.z);
+        this.camera.position.set(this.pos.x, 10, this.pos.z);
+        this.camera.rotation.x = -2.1816264269815395;
+        this.camera.rotation.y = 1.5512640053307307;
+        this.camera.rotation.z = 2.1817160592168383;
     }
 }
 export default Spikes;

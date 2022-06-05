@@ -10,6 +10,7 @@ import Levelone from "./levels/Levelone.js";
 import Leveltwo from "./levels/Leveltwo.js";
 import LevelThree from "./levels/LevelThree.js";
 import Ui from "./Ui.js";
+import { FBXLoader } from "FBXLoader";
 
 class Game {
     constructor(socket) {
@@ -44,6 +45,8 @@ class Game {
 
         this.gatesToClose;
 
+        this.secondPlayer;
+        this.mixer;
         this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
         this.camera.position.y = 10;
 
@@ -72,7 +75,25 @@ class Game {
         this.scene.add(this.player);
 
         this.secondPlayer = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), this.boxMaterial);
-        this.scene.add(this.secondPlayer);
+
+        const loader = new FBXLoader();
+        loader.setPath("./models/player/");
+        loader.load("ybot.fbx", (fbx) => {
+            fbx.scale.setScalar(0.1);
+            fbx.traverse((c) => {
+                c.castShadow = true;
+            });
+            console.log(fbx);
+            const anim = new FBXLoader();
+            anim.setPath("./models/player/");
+            anim.load("Slow_Run.fbx", (anim) => {
+                this.mixer = new THREE.AnimationMixer(fbx);
+                const idle = this.mixer.clipAction(anim.animations[0]);
+                idle.play();
+            });
+            this.secondPlayer = fbx;
+            this.scene.add(this.secondPlayer);
+        });
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true });
         this.renderer.setPixelRatio(window.devicePixelRatio);
@@ -146,7 +167,15 @@ class Game {
             this.player,
             this.camera
         );
-        this.LevelThree = new LevelThree(this.positions, this.scene, this.objects, this.socket, this.gates, this.player, this.camera);
+        this.LevelThree = new LevelThree(
+            this.positions,
+            this.scene,
+            this.objects,
+            this.socket,
+            this.gates,
+            this.player,
+            this.camera
+        );
 
         this.allWalls = [];
         for (let i = 0; i < 4; i++) {
@@ -328,11 +357,12 @@ class Game {
         }
 
         this.Levelone.setCodes(x.code, x.answer);
+        this.Leveltwo.setMap(x.player);
     };
 
     moveScnd = (pos) => {
         this.secondPlayer.position.set(pos.x, pos.y, pos.z);
-        this.secondPlayer.rotation.y = pos.rot;
+        this.secondPlayer.rotation.y = pos.rot + Math.PI;
     };
 
     render = () => {
@@ -346,7 +376,7 @@ class Game {
                 this.canJump = false;
             }
             let deltaNoSprint = (time - this.prevTime) / 1000;
-            if (deltaNoSprint >= 0.1) deltaNoSprint = 0.1
+            if (deltaNoSprint >= 0.1) deltaNoSprint = 0.1;
             const delta = deltaNoSprint * this.sprint;
 
             this.velocity.x -= this.velocity.x * 7.5 * delta;
@@ -407,18 +437,15 @@ class Game {
             this.raycaster.ray.origin.copy(this.player.position);
             const intersections = this.raycaster.intersectObjects(this.objects, false);
 
-
             if (this.isOnGate() !== false) {
-                this.socket.emit("kill3", this.isOnGate())
+                this.socket.emit("kill3", this.isOnGate());
             }
 
-            
             if (intersections.length > 0) {
                 this.gatesToClose = intersections[0].object.onTouch();
-            }
-            else {
+            } else {
                 if (this.gatesToClose != undefined) {
-                    this.socket.emit("closeGates", this.gatesToClose)
+                    this.socket.emit("closeGates", this.gatesToClose);
                     this.gatesToClose = undefined;
                 }
             }
@@ -433,6 +460,7 @@ class Game {
 
                 this.canJump = true;
             }
+            if (this.mixer) this.mixer.update(delta);
         }
 
         this.prevTime = time;
@@ -444,6 +472,7 @@ class Game {
             rot: this.playerRotationY,
             player: this.side,
         });
+
         this.renderer.render(this.scene, this.camera);
     };
 }
