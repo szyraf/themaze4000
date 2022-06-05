@@ -7,6 +7,7 @@ class LevelThree {
         this.pressureplates1 = [];
         this.pressureplates2 = [];
         this.level;
+        this.side;
 
         this.gatesPositions = [
             [-40, -20, 0, false],
@@ -123,6 +124,10 @@ class LevelThree {
         
 
 
+    }
+
+    setCodes(side) {
+        this.side = side
     }
 }
 export default LevelThree;

@@ -3,3 +3,9 @@
 {"name":"codes","player":1,"code":"3221312332","answer":"1322111311122312","_id":"gKVve1CV0CO1LBjK"}
 {"name":"codes","player":2,"code":"2211123312","answer":"223112231112","_id":"pbkMZkvTRXHc8bGF"}
 {"name":"users","players":["213","1231231231231231"],"_id":"rc9gQNoykpmIsXBA"}
+{"name":"users","players":[],"_id":"rc9gQNoykpmIsXBA"}
+{"name":"levelTwoDoors","open":0,"_id":"JTt1HgjIUS049w6i"}
+{"name":"codes","player":1,"code":"1123232333","answer":"21121312131233","_id":"gKVve1CV0CO1LBjK"}
+{"name":"codes","player":2,"code":"2221323332","answer":"321113123312","_id":"pbkMZkvTRXHc8bGF"}
+{"name":"users","players":["aa"],"_id":"rc9gQNoykpmIsXBA"}
+{"name":"levelTwoDoors","open":1,"_id":"JTt1HgjIUS049w6i"}

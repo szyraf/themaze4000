@@ -358,6 +358,7 @@ class Game {
 
         this.Levelone.setCodes(x.code, x.answer);
         this.Leveltwo.setMap(x.player);
+        this.LevelThree.setSide(this.side)
     };
 
     moveScnd = (pos) => {
