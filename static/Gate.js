@@ -19,11 +19,16 @@ class Gate extends Doors {
     }
     open() {
         this.material.visible = false;
-        this.isOpen = false;
-    }
-    close() {
-        this.material.visible = false;
         this.isOpen = true;
     }
+    close() {
+        this.material.visible = true;
+        this.isOpen = false;
+    }
+    getIsOpen() {
+        return this.isOpen
+    }
+    
+
 }
 export default Gate;

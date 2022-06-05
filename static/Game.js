@@ -36,10 +36,13 @@ class Game {
         this.clickObject = null;
         this.shown = true;
         this.doors = [];
+        this.gates = [];
         this.prevTime = performance.now();
         this.velocity = new THREE.Vector3();
         this.direction = new THREE.Vector3();
         this.vertex = new THREE.Vector3();
+
+        this.gatesToClose;
 
         this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
         this.camera.position.y = 10;
@@ -143,7 +146,7 @@ class Game {
             this.player,
             this.camera
         );
-        this.LevelThree = new LevelThree(this.positions, this.scene, this.objects, this.socket);
+        this.LevelThree = new LevelThree(this.positions, this.scene, this.objects, this.socket, this.gates, this.player, this.camera);
 
         this.allWalls = [];
         for (let i = 0; i < 4; i++) {
@@ -305,6 +308,13 @@ class Game {
         return false;
     }
 
+    isOnGate() {
+        for (let i = 0; i < this.gates.length; i++) {
+            if (this.detectCollisionCubes(this.player, this.gates[i])) return i;
+        }
+        return false;
+    }
+
     logged = (x) => {
         this.side = x.player;
         if (x.player == 1) {
@@ -335,7 +345,8 @@ class Game {
                 if (this.canJump === true) this.velocity.y = 120;
                 this.canJump = false;
             }
-            const deltaNoSprint = (time - this.prevTime) / 1000;
+            let deltaNoSprint = (time - this.prevTime) / 1000;
+            if (deltaNoSprint >= 0.1) deltaNoSprint = 0.1
             const delta = deltaNoSprint * this.sprint;
 
             this.velocity.x -= this.velocity.x * 7.5 * delta;
@@ -365,7 +376,6 @@ class Game {
             this.playerRotationY = this.controls.getDirection()._y;
 
             if (this.isOnObject() === true) {
-                console.log("tak");
                 this.controls.moveRight(this.velocity.x * delta);
                 this.controls.moveForward(this.velocity.z * delta);
                 this.player.position.x = this.controls.getObject().position.x;
@@ -396,8 +406,21 @@ class Game {
             // tutaj dopiero
             this.raycaster.ray.origin.copy(this.player.position);
             const intersections = this.raycaster.intersectObjects(this.objects, false);
+
+
+            if (this.isOnGate() !== false) {
+                this.socket.emit("kill3", this.isOnGate())
+            }
+
+            
             if (intersections.length > 0) {
-                intersections[0].object.onTouch();
+                this.gatesToClose = intersections[0].object.onTouch();
+            }
+            else {
+                if (this.gatesToClose != undefined) {
+                    this.socket.emit("closeGates", this.gatesToClose)
+                    this.gatesToClose = undefined;
+                }
             }
 
             this.controls.getObject().position.y += this.velocity.y * deltaNoSprint; // new behavior

@@ -71,6 +71,15 @@ io.on("connection", (socket) => {
     socket.on("spikes", (id) => {
         io.emit("spikes", id);
     });
+    socket.on("openGates", (gates) => {
+        io.emit("openGates", gates);
+    });
+    socket.on("closeGates", (gates) => {
+        io.emit("closeGates", gates);
+    });
+    socket.on("kill3", (gate) => {
+        io.emit("kill3", gate);
+    });
     socket.on("reset", (socket) => {
         base.update({ name: "users" }, { $set: { players: [] } }, function (err, newDoc) {});
         // base.update(
