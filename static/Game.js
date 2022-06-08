@@ -9,6 +9,7 @@ import Net from "./Net.js";
 import Levelone from "./levels/Levelone.js";
 import Leveltwo from "./levels/Leveltwo.js";
 import LevelThree from "./levels/LevelThree.js";
+import Levelfour from "./levels/Levelfour.js";
 import Ui from "./Ui.js";
 import { FBXLoader } from "FBXLoader";
 
@@ -33,6 +34,7 @@ class Game {
         this.Levelone;
         this.Leveltwo;
         this.LevelThree;
+        this.Levelfour;
         this.canClick = false;
         this.clickObject = null;
         this.shown = true;
@@ -84,15 +86,12 @@ class Game {
 
         this.secondPlayer = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), this.boxMaterial);
 
-
-        this.narutoAnimation;   // animation 1
-        this.jumpAnimation;     // animation 2
-        this.stayAnimation;     // animation 3
-        this.slowrunAnimation;  // animation 4
+        this.narutoAnimation; // animation 1
+        this.jumpAnimation; // animation 2
+        this.stayAnimation; // animation 3
+        this.slowrunAnimation; // animation 4
 
         this.lastAnimation = 3;
-
-
 
         const loader = new FBXLoader();
         loader.setPath("./models/player/");
@@ -115,7 +114,7 @@ class Game {
             anim.load("Stay.fbx", (anim) => {
                 this.mixer3 = new THREE.AnimationMixer(fbx);
                 this.stayAnimation = this.mixer3.clipAction(anim.animations[0]);
-                this.stayAnimation.play()
+                this.stayAnimation.play();
             });
             anim.load("Slow_Run.fbx", (anim) => {
                 this.mixer4 = new THREE.AnimationMixer(fbx);
@@ -123,7 +122,7 @@ class Game {
             });
 
             this.secondPlayer = fbx;
-            this.scene.add(this.secondPlayer); 
+            this.scene.add(this.secondPlayer);
         });
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -144,7 +143,6 @@ class Game {
             this.mouseVector.x = (window.innerWidth / 2 / window.innerWidth) * 2 - 1;
             this.mouseVector.y = -(window.innerHeight / 2 / window.innerHeight) * 2 + 1;
             this.raycasterForMouse.setFromCamera(this.mouseVector, this.camera);
-
             const intersects = this.raycasterForMouse.intersectObjects(this.clickable);
             if (intersects.length > 0 && intersects[0].distance < 10) {
                 this.canClick = true;
@@ -171,9 +169,11 @@ class Game {
                 if (this.clickObject.name == "keypad") {
                     Ui.displayKeypad();
                     this.shown = false;
-                }
-                if (this.clickObject.name == "look") {
+                } else if (this.clickObject.name == "look") {
                     this.socket.emit("showCodes");
+                } else if (this.clickObject.name == "mirror") {
+                    console.log(this.clickObject.uid);
+                    this.socket.emit("mirrorTurn", this.clickObject.uid);
                 }
             }
         }
@@ -207,6 +207,15 @@ class Game {
             this.player,
             this.camera,
             this.doors
+        );
+        this.Levelfour = new Levelfour(
+            this.positions,
+            this.scene,
+            this.clickable,
+            this.socket,
+            this.doors,
+            this.player,
+            this.camera
         );
 
         this.allWalls = [];
@@ -397,45 +406,45 @@ class Game {
         this.secondPlayer.position.set(pos.x, pos.y, pos.z);
         this.secondPlayer.rotation.y = pos.rot + Math.PI;
         if (pos.player != this.side) {
-            this.secondPlayerSprint = pos.sprint
+            this.secondPlayerSprint = pos.sprint;
         }
     };
 
     animate = () => {
         if (this.secondPlayer.position.y != 0) {
-            this.changeAnimation(2)
-        }
-        else if (this.secondPlayer.position.x != this.secondPlayerOldX || this.secondPlayer.position.z != this.secondPlayerOldZ) {
+            this.changeAnimation(2);
+        } else if (
+            this.secondPlayer.position.x != this.secondPlayerOldX ||
+            this.secondPlayer.position.z != this.secondPlayerOldZ
+        ) {
             if (this.secondPlayerSprint) {
-                this.changeAnimation(1)
+                this.changeAnimation(1);
+            } else {
+                this.changeAnimation(4);
             }
-            else {
-                this.changeAnimation(4)
-            }
-        }
-        else {
-            this.changeAnimation(3)
+        } else {
+            this.changeAnimation(3);
         }
 
         this.secondPlayerOldX = this.secondPlayer.position.x;
         this.secondPlayerOldZ = this.secondPlayer.position.z;
-    }
+    };
 
     whichAnimation = (anim) => {
-        if      (anim == 1) return this.narutoAnimation
-        else if (anim == 2) return this.jumpAnimation
-        else if (anim == 3) return this.stayAnimation
-        else if (anim == 4) return this.slowrunAnimation
-    }
-    
+        if (anim == 1) return this.narutoAnimation;
+        else if (anim == 2) return this.jumpAnimation;
+        else if (anim == 3) return this.stayAnimation;
+        else if (anim == 4) return this.slowrunAnimation;
+    };
+
     changeAnimation = (anim) => {
         if (this.lastAnimation != anim) {
-            this.whichAnimation(this.lastAnimation).stop()
-            this.lastAnimation = anim
-            this.whichAnimation(this.lastAnimation).reset()
-            this.whichAnimation(this.lastAnimation).play()
+            this.whichAnimation(this.lastAnimation).stop();
+            this.lastAnimation = anim;
+            this.whichAnimation(this.lastAnimation).reset();
+            this.whichAnimation(this.lastAnimation).play();
         }
-    }
+    };
 
     render = () => {
         requestAnimationFrame(this.render);
@@ -548,7 +557,7 @@ class Game {
             z: this.player.position.z,
             rot: this.playerRotationY,
             player: this.side,
-            sprint: this.sprint == 1.5
+            sprint: this.sprint == 1.5,
         });
 
         this.renderer.render(this.scene, this.camera);

@@ -80,7 +80,7 @@ io.on("connection", (socket) => {
     socket.on("kill3", (gate) => {
         io.emit("kill3", gate);
     });
-    
+
     socket.on("openLevelTwoDoors", () => {
         base.findOne({ name: "levelTwoDoors" }, function (err, doc) {
             let open = doc.open;
@@ -104,6 +104,10 @@ io.on("connection", (socket) => {
                 base.update({ name: "levelThreeDoors" }, { $set: { open: open } }, function (err, newDoc) {});
             }
         });
+    });
+    socket.on("mirrorTurn", (id) => {
+        console.log(id);
+        io.emit("mirrorTurn", id);
     });
     socket.on("reset", (socket) => {
         base.update({ name: "users" }, { $set: { players: [] } }, function (err, newDoc) {});

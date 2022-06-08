@@ -35,12 +35,6 @@ class Levelone {
         this.scene = scene;
         doors.push(this.doors1, this.doors2);
 
-        // const geometry2 = new THREE.BoxGeometry(10, 10, 40);
-
-        // this.shelf1 = new THREE.Mesh(geometry2, material2);
-        // this.shelf1.position.set(-45, 5, -90);
-        // scene.add(this.shelf1)
-
         this.loader.load("https://threejs.org/examples/fonts/helvetiker_regular.typeface.json", (font) => {
             const material2 = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
 
