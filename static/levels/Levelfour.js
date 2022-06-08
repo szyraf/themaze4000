@@ -4,19 +4,20 @@ import Doors from "../Doors.js";
 class Levelfour {
     constructor(positions, scene, clickable, socket, doors, player, camera) {
         this.mirrorsTab = [
-            [0, 0, 0, 1, 1, 50, 100, 75, true],
-            [10, 0, 0, 1, 1, 50, 100, 75, true],
-            [20, 0, 0, 1, 1, 50, 100, 75, true],
-            [30, 0, 0, 1, 1, 50, 100, 75, true],
+            [0, 0, 0, 2, 1, 50, 100, 75, true],
+            [10, 0, 0, 0, 1, 50, 100, 75, true],
+            [20, 0, 0, 2, 1, 50, 100, 75, true],
+            [30, 0, 0, 0, 1, 50, 100, 75, true],
             [40, 0, 0, 1, 1, 50, 100, 75, true],
-            [50, 0, 0, 1, 1, 50, 100, 75, true],
-            [60, 0, 0, 1, 1, 50, 100, 75, true],
+            [50, 0, 0, 0, 1, 50, 100, 75, true],
+            [60, 0, 0, 2, 1, 50, 100, 75, true],
             [70, 0, 0, 1, 1, 50, 100, 75, true],
-            [80, 0, 0, 1, 1, 50, 100, 75, true],
-            [90, 0, 0, 1, 1, 50, 100, 75, true],
-            [100, 0, 0, 1, 1, 50, 100, 75, true],
-            [110, 0, 0, 1, 1, 50, 100, 75, true],
+            [80, 0, 0, 2, 1, 50, 100, 75, true],
+            [90, 0, 0, 0, 1, 50, 100, 75, true],
+            [100, 0, 0, 2, 1, 50, 100, 75, true],
+            [110, 0, 0, 0, 1, 50, 100, 75, true],
         ];
+        this.correct = [0, 1, 1, 0, 2, 2, 1, 0, 0, 0, 2, 1, 2];
         this.mirrors = [];
         this.mirrorSets = [];
         this.mirrors.push(0);
@@ -72,6 +73,7 @@ class Levelfour {
                 this.allMirrors.add(mirror.mirror);
                 clickable.push(mirror.hitbox);
                 doors.push(mirror.hitbox);
+                this.mirrorSets.push(mirror.set);
             });
 
             scene.add(this.allMirrors);
