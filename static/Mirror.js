@@ -54,9 +54,11 @@ class Mirror {
     }
     makeVisible() {
         this.visible = true;
+        this.lasers[this.set].material.visible = this.visible;
     }
     makeUnVisible() {
         this.visible = false;
+        this.lasers[this.set].material.visible = this.visible;
     }
 }
 export default Mirror;

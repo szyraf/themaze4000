@@ -58,7 +58,6 @@ class Game {
         this.mixer4;
 
         this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
-        this.camera.position.y = 10;
 
         this.scene = new THREE.Scene();
 
@@ -208,15 +207,7 @@ class Game {
             this.camera,
             this.doors
         );
-        this.Levelfour = new Levelfour(
-            this.positions,
-            this.scene,
-            this.clickable,
-            this.socket,
-            this.doors,
-            this.player,
-            this.camera
-        );
+        this.Levelfour = new Levelfour(this.positions, this.scene, this.clickable, this.socket, this.doors);
 
         this.allWalls = [];
         for (let i = 0; i < 4; i++) {
@@ -388,18 +379,19 @@ class Game {
     logged = (x) => {
         this.side = x.player;
         if (x.player == 1) {
-            this.camera.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
+            this.camera.position.set(this.positions.p1.x, this.positions.p1.y + 10, this.positions.p1.z);
             this.player.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
-            this.secondPlayer.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
+            //this.secondPlayer.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
         } else {
-            this.camera.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
+            this.camera.position.set(this.positions.p2.x, this.positions.p2.y + 10, this.positions.p2.z);
             this.player.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
-            this.secondPlayer.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
+            // this.secondPlayer.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
         }
 
         this.Levelone.setCodes(x.code, x.answer);
         this.Leveltwo.setMap(x.player);
         this.LevelThree.setSide(this.side);
+        this.Levelfour.setMirrors(x.mirrorsCorrect);
     };
 
     moveScnd = (pos) => {

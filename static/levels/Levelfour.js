@@ -2,29 +2,37 @@ import Mirror from "../Mirror.js";
 import { GLTFLoader } from "GLTFLoader";
 import Doors from "../Doors.js";
 class Levelfour {
-    constructor(positions, scene, clickable, socket, doors, player, camera) {
-        this.mirrorsTab = [
-            [0, 0, 0, 2, 1, 50, 100, 75, true],
-            [10, 0, 0, 0, 1, 50, 100, 75, true],
-            [20, 0, 0, 2, 1, 50, 100, 75, true],
-            [30, 0, 0, 0, 1, 50, 100, 75, true],
-            [40, 0, 0, 1, 1, 50, 100, 75, true],
-            [50, 0, 0, 0, 1, 50, 100, 75, true],
-            [60, 0, 0, 2, 1, 50, 100, 75, true],
-            [70, 0, 0, 1, 1, 50, 100, 75, true],
-            [80, 0, 0, 2, 1, 50, 100, 75, true],
-            [90, 0, 0, 0, 1, 50, 100, 75, true],
-            [100, 0, 0, 2, 1, 50, 100, 75, true],
-            [110, 0, 0, 0, 1, 50, 100, 75, true],
-        ];
-        this.correct = [0, 1, 1, 0, 2, 2, 1, 0, 0, 0, 2, 1, 2];
+    constructor(positions, scene, clickable, socket, doors) {
+        this.mirrorsTab = positions.levelfour.mirrorPositions;
+        this.doors1 = new Doors(
+            positions.levelfour.doors1.x,
+            positions.levelfour.doors1.y,
+            positions.levelfour.doors1.z,
+            1
+        );
+        this.doors2 = new Doors(
+            positions.levelfour.doors2.x,
+            positions.levelfour.doors2.y,
+            positions.levelfour.doors2.z,
+            2
+        );
+        scene.add(this.doors1);
+        scene.add(this.doors2);
+        doors.push(this.doors1);
+        doors.push(this.doors2);
+        this.correct;
         this.mirrors = [];
         this.mirrorSets = [];
         this.mirrors.push(0);
         this.mirrorSets.push(0);
         const loader = new GLTFLoader();
         this.allMirrors = new THREE.Object3D();
-        this.allMirrors.position.set(-820, 0, -120);
+
+        this.allMirrors.position.set(
+            positions.levelfour.allMirrors.x,
+            positions.levelfour.allMirrors.y,
+            positions.levelfour.allMirrors.z
+        );
         const geometry = new THREE.BoxGeometry(5, 5, 5);
         const material = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
         this.laserGen = new THREE.Mesh(geometry, material);
@@ -79,13 +87,32 @@ class Levelfour {
             scene.add(this.allMirrors);
         });
         socket.on("mirrorTurn", (id) => {
-            console.log("siema kurwa");
             let set = this.mirrors[id].set;
             set++;
             if (set > 2) set = 0;
             this.mirrors[id].changeSet(set);
             this.mirrorSets[id] = set;
+            let checker = true;
+
+            if (this.mirrorSets.toString() == this.correct.toString()) {
+                this.doors1.open();
+                this.doors2.open();
+            }
+
+            for (let i = 1; i < 13; i++) {
+                console.log("poprawna: " + this.correct[i - 1] + " aktualna: " + this.mirrorSets[i - 1]);
+                if (checker)
+                    if (this.mirrorSets[i - 1] == this.correct[i - 1]) this.mirrors[i].makeVisible();
+                    else {
+                        this.mirrors[i].makeUnVisible();
+                        checker = false;
+                    }
+                else this.mirrors[i].makeUnVisible();
+            }
         });
+    }
+    setMirrors(x) {
+        this.correct = x;
     }
 }
 export default Levelfour;

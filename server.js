@@ -43,7 +43,14 @@ io.on("connection", (socket) => {
                     tab.push(username);
                     base.update({ name: "users" }, { $set: { players: tab } }, function (err, newDoc) {});
                     base.findOne({ name: "codes", player: tab.length }, function (err, doc) {
-                        socket.emit("logged", { player: tab.length, code: doc.code, answer: doc.answer });
+                        base.findOne({ name: "mirrorsCorrect" }, function (err2, mirrorsCorrect) {
+                            socket.emit("logged", {
+                                player: tab.length,
+                                code: doc.code,
+                                answer: doc.answer,
+                                mirrorsCorrect: mirrorsCorrect.mirrors,
+                            });
+                        });
                     });
                 }
             } else {
