@@ -49,7 +49,6 @@ class Spikes extends PressurePlate {
                 .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
                 .onUpdate(() => {})
                 .onComplete(() => {
-                    console.log(this.camera.rotation);
                     new TWEEN.Tween(this.plate.position) // co
                         .to({ y: -5 }, 300) // do jakiej pozycji, w jakim czasie
                         .repeat(0) // liczba powtórzeń

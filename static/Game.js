@@ -100,7 +100,7 @@ class Game {
             fbx.traverse((c) => {
                 c.castShadow = true;
             });
-            console.log(fbx);
+
             const anim = new FBXLoader();
             anim.setPath("./models/player/");
             anim.load("Naruto.fbx", (anim) => {
@@ -165,14 +165,12 @@ class Game {
     clickAnObject() {
         if (this.shown) {
             if (this.canClick) {
-                console.log(this.clickObject);
                 if (this.clickObject.name == "keypad") {
                     Ui.displayKeypad();
                     this.shown = false;
                 } else if (this.clickObject.name == "look") {
                     this.socket.emit("showCodes");
                 } else if (this.clickObject.name == "mirror") {
-                    console.log(this.clickObject.uid);
                     this.socket.emit("mirrorTurn", this.clickObject.uid);
                 }
             }

@@ -3,7 +3,6 @@ import PressurePlate from "./PressurePlate.js";
 class DoorOpeningPlate extends PressurePlate {
     constructor(x, z, doors, socket) {
         super(x, z);
-        console.log(doors);
         this.socket = socket;
         this.doors = doors;
         this.pressed = false;

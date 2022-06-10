@@ -4,16 +4,14 @@ class BetterPressurePlate extends PressurePlate {
         super(x, z);
         this.name = "BetterPressurePlate";
 
-        this.gates = [gate1, gate2]
+        this.gates = [gate1, gate2];
 
         this.socket = socket;
     }
     onTouch() {
-        console.log("AUUUUUUUUU");
-        console.log(this.gates);
-        this.socket.emit("openGates", this.gates)
-        
-        return this.gates
+        this.socket.emit("openGates", this.gates);
+
+        return this.gates;
     }
 }
 export default BetterPressurePlate;

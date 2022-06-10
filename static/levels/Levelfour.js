@@ -62,7 +62,6 @@ class Levelfour {
             });
             gltf.scene.scale.set(0.05, 0.05, 0.05);
             this.model = gltf.scene;
-            console.log(this.model);
             this.mirrorsTab.forEach((el, index) => {
                 let mirror = new Mirror(
                     el[0],
@@ -100,7 +99,6 @@ class Levelfour {
             }
 
             for (let i = 1; i < 13; i++) {
-                console.log("poprawna: " + this.correct[i - 1] + " aktualna: " + this.mirrorSets[i - 1]);
                 if (checker)
                     if (this.mirrorSets[i - 1] == this.correct[i - 1]) this.mirrors[i].makeVisible();
                     else {

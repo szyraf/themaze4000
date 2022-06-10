@@ -31,7 +31,6 @@ class Net {
         this.socket.emit("reset");
     }
     checkCode(x, y) {
-        console.log("hej");
         this.socket.emit("checkCode", { player: x, code: y });
     }
 }

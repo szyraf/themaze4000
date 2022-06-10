@@ -97,7 +97,6 @@ class Leveltwo {
         objects.push(this.plate2);
 
         socket.on("spikes", (id) => {
-            console.log(scene);
             this.spikes.find((obj) => obj.id === id).releaseSpikes();
         });
         socket.on("openLevelTwoDoors", (x) => {

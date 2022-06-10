@@ -5,8 +5,6 @@ class SafeSpikes extends Spikes {
         this.material.color.setHex(0x00ff00);
         this.name = "safeSpikes";
     }
-    onTouch() {
-        console.log("jest bezpiecznie");
-    }
+    onTouch() {}
 }
 export default SafeSpikes;

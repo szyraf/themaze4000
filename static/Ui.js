@@ -5,11 +5,9 @@ class Ui {
             net.login(document.getElementById("username").value);
         });
         document.getElementById("reset").addEventListener("click", function () {
-            console.log(123);
             net.reset();
         });
         document.getElementById("instructions").addEventListener("click", function () {
-            console.log(game.controls);
             game.controls.lock();
         });
         game.controls.addEventListener("lock", function () {
@@ -35,8 +33,6 @@ class Ui {
             game.controls.unlock();
         });
         document.getElementById("approve").addEventListener("click", function () {
-            console.log(document.getElementById("code").value.toString());
-            console.log(game.Levelone.answer);
             net.checkCode(game.side, document.getElementById("code").value.toString());
         });
         document.getElementById("closeKeypad").addEventListener("click", function () {
@@ -44,16 +40,12 @@ class Ui {
             document.getElementById("keypad").close();
             game.shown = true;
         });
+        document.getElementById("code").addEventListener("input", function () {
+            this.value = this.value.replace(/[e\+\-]/gi, "");
+        });
     }
     static killModal() {
         document.getElementById("loginScreen").close();
-        //console.log("aaaaaaaaaaaa");
-        // game.moveForward = false;
-        // game.moveLeft = false;
-        // game.moveBackward = false;
-        // game.moveRight = false;
-        // game.isSpace = false;
-        // game.sprint = 1;
     }
     static cantLog() {
         document.getElementById("header").innerText = "Za dużo użytkowników, nie można się zalogować";

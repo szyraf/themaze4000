@@ -45,7 +45,7 @@ class Levelone {
                 curveSegments: 12,
             });
 
-            const geometry5 = new TextGeometry("Hint: 2111311 => 12 31 13 21", {
+            const geometry5 = new TextGeometry("Hint: 2 111 3 11 => 12 31 13 21", {
                 font: font,
                 size: 5,
                 height: 1,
@@ -93,7 +93,6 @@ class Levelone {
             clickable.push(this.lookandsay);
         });
         socket.on("openLevelOneDoors", (x) => {
-            console.log(x);
             if (x == 1) this.doors1.open();
             else this.doors2.open();
         });
@@ -123,7 +122,7 @@ class Levelone {
         this.answer = answer;
         this.loader.load("https://threejs.org/examples/fonts/helvetiker_regular.typeface.json", (font) => {
             const material2 = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
-            const geometry2 = new TextGeometry(this.code, {
+            const geometry2 = new TextGeometry(this.code + " = ?", {
                 font: font,
                 size: 5,
                 height: 1,
