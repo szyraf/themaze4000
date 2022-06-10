@@ -12,6 +12,7 @@ class Doors extends THREE.Mesh {
         this.rotation.y = 0.5 * Math.PI;
         this.uid = id;
         this.move = 30;
+        this.isOpen = false;
     }
     open() {
         new TWEEN.Tween(this.position) // co
@@ -21,6 +22,7 @@ class Doors extends THREE.Mesh {
             .onUpdate(() => {})
             .onComplete(() => {}) // funkcja po zakończeniu animacji
             .start();
+        this.isOpen = true;
     }
     close() {
         new TWEEN.Tween(this.position) // co
@@ -30,6 +32,7 @@ class Doors extends THREE.Mesh {
             .onUpdate(() => {})
             .onComplete(() => {}) // funkcja po zakończeniu animacji
             .start();
+        this.isOpen = false;
     }
 }
 

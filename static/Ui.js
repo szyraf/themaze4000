@@ -2,7 +2,10 @@ class Ui {
     constructor(game, net) {
         document.getElementById("loginScreen").showModal();
         document.getElementById("login").addEventListener("click", function () {
-            if (document.getElementById("username").value.toString() != "")
+            if (
+                document.getElementById("username").value.toString() != "" &&
+                document.getElementById("username").value.toString().length < 11
+            )
                 net.login(document.getElementById("username").value);
         });
         document.getElementById("reset").addEventListener("click", function () {
@@ -63,6 +66,9 @@ class Ui {
     static displayKeypad() {
         document.getElementById("keypad").showModal();
         document.getElementById("code").focus();
+    }
+    static setTimer(x) {
+        document.getElementById("clock").innerText = x;
     }
 }
 export default Ui;

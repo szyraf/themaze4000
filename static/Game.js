@@ -10,6 +10,7 @@ import Levelone from "./levels/Levelone.js";
 import Leveltwo from "./levels/Leveltwo.js";
 import LevelThree from "./levels/LevelThree.js";
 import Levelfour from "./levels/Levelfour.js";
+import SuperGate from "./SuperGate.js";
 import Ui from "./Ui.js";
 import { FBXLoader } from "FBXLoader";
 import { FontLoader, Font } from "FontLoader";
@@ -225,6 +226,7 @@ class Game {
             this.allWalls.push(this.walls);
 
             // levels
+
             loader = new THREE.ObjectLoader();
             if (i == 0 || i == 2 || i == 3) {
                 this.walls = await loader.loadAsync("./maps/level" + (i + 1) + ".json");
@@ -254,6 +256,17 @@ class Game {
                 this.allWalls.push(this.walls);
             }
         }
+        let superGate = new SuperGate(-50, -70, 0, false, "yellow", -80, 10, -80, this.socket);
+        this.scene.add(superGate);
+        this.doors.push(superGate);
+        this.scene.add(superGate.button);
+        this.clickable.push(superGate.button);
+
+        let superGate2 = new SuperGate(-60, -90, 1, true, "blue", -90, 10, -100, this.socket);
+        this.scene.add(superGate2);
+        this.doors.push(superGate2);
+        this.scene.add(superGate2.button);
+        this.clickable.push(superGate2.button);
 
         this.render();
     }
@@ -267,6 +280,8 @@ class Game {
                     this.socket.emit("showCodes");
                 } else if (this.clickObject.name == "mirror") {
                     this.socket.emit("mirrorTurn", this.clickObject.uid);
+                } else if (this.clickObject.name == "superGateBtn") {
+                    this.socket.emit("openSuperGate", this.clickObject.uid);
                 }
             }
         }
@@ -364,7 +379,8 @@ class Game {
             }
         }
         for (let i = 0; i < this.doors.length; i++) {
-            if (this.detectCollisionCubes(this.player, this.doors[i])) return true;
+            if (this.detectCollisionCubes(this.player, this.doors[i]))
+                if (this.doors[i].isOpen == false || this.doors[i].isOpen == undefined) return true;
         }
         return false;
     }

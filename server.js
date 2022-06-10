@@ -7,12 +7,12 @@ app.use(express.static("static"));
 const server = http.createServer(app);
 const { Server } = require("socket.io");
 const io = new Server(server);
-let tab = [];
 const Datastore = require("nedb");
 const base = new Datastore({
     filename: "kolekcja.db",
     autoload: true,
 });
+let countDown;
 
 app.get("/", function (req, res) {
     res.sendFile(path.join(__dirname + "/static/index.html"));
@@ -34,7 +34,7 @@ io.on("connection", (socket) => {
     });
     socket.on("login", (username) => {
         base.findOne({ name: "users" }, function (err, doc) {
-            tab = doc.players;
+            let tab = doc.players;
             if (tab.length != 2) {
                 if (tab.indexOf(username) >= 0) {
                     socket.emit("userExists", tab.length);
@@ -50,7 +50,10 @@ io.on("connection", (socket) => {
                                 answer: doc.answer,
                                 mirrorsCorrect: mirrorsCorrect.mirrors,
                             });
-                            if (tab.length == 2) io.emit("setNickNames", tab);
+                            if (tab.length == 2) {
+                                io.emit("setNickNames", tab);
+                                //startCountdown();
+                            }
                         });
                     });
                 }
@@ -88,7 +91,9 @@ io.on("connection", (socket) => {
     socket.on("kill3", (gate) => {
         io.emit("kill3", gate);
     });
-
+    socket.on("openSuperGate", (id) => {
+        io.emit("openSuperGate", id);
+    });
     socket.on("openLevelTwoDoors", () => {
         base.findOne({ name: "levelTwoDoors" }, function (err, doc) {
             let open = doc.open;
@@ -189,6 +194,31 @@ io.on("connection", (socket) => {
         console.log("zresetowano");
     });
 });
+
+function startCountdown() {
+    let sec = 1800;
+    countDown = setInterval(function () {
+        console.log(sec);
+
+        let min = Math.floor(sec / 60),
+            remSec = sec % 60;
+
+        if (remSec < 10) {
+            remSec = "0" + remSec;
+        }
+        if (min < 10) {
+            min = "0" + min;
+        }
+        io.emit("clock", min + ":" + remSec);
+        if (sec > 0) {
+            sec = sec - 1;
+        } else {
+            clearInterval(countDown);
+
+            console.log("czas skończony");
+        }
+    }, 1000);
+}
 
 server.listen(PORT, () => {
     console.log("start serwera na porcie " + PORT);

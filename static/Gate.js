@@ -15,7 +15,6 @@ class Gate extends Doors {
             visible: true,
             depthWrite: false,
         });
-        this.isOpen = false;
     }
     open() {
         this.material.visible = false;
@@ -26,9 +25,7 @@ class Gate extends Doors {
         this.isOpen = false;
     }
     getIsOpen() {
-        return this.isOpen
+        return this.isOpen;
     }
-    
-
 }
 export default Gate;

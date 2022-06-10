@@ -26,6 +26,9 @@ class Net {
         this.socket.on("setNickNames", (x) => {
             game.setNicks(x);
         });
+        this.socket.on("clock", (x) => {
+            Ui.setTimer(x);
+        });
     }
     login(username) {
         this.socket.emit("login", username);

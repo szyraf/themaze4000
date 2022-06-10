@@ -115,7 +115,7 @@ class Levelone {
         socket.on("showCodes", (x) => {
             if (!this.shown) {
                 new TWEEN.Tween(this.codeText.position) // co
-                    .to({ x: this.codeText.position.x - 1 }, 400) // do jakiej pozycji, w jakim czasie
+                    .to({ x: this.codeText.position.x - 2 }, 400) // do jakiej pozycji, w jakim czasie
                     .repeat(0) // liczba powtórzeń
                     .easing(TWEEN.Easing.Cubic.Out) // typ easingu (zmiana w czasie)
                     .onUpdate(() => {})
