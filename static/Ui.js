@@ -2,7 +2,8 @@ class Ui {
     constructor(game, net) {
         document.getElementById("loginScreen").showModal();
         document.getElementById("login").addEventListener("click", function () {
-            net.login(document.getElementById("username").value);
+            if (document.getElementById("username").value.toString() != "")
+                net.login(document.getElementById("username").value);
         });
         document.getElementById("reset").addEventListener("click", function () {
             net.reset();

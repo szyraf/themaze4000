@@ -12,6 +12,8 @@ import LevelThree from "./levels/LevelThree.js";
 import Levelfour from "./levels/Levelfour.js";
 import Ui from "./Ui.js";
 import { FBXLoader } from "FBXLoader";
+import { FontLoader, Font } from "FontLoader";
+import { TextGeometry } from "TextGeometry";
 
 class Game {
     constructor(socket) {
@@ -44,9 +46,7 @@ class Game {
         this.velocity = new THREE.Vector3();
         this.direction = new THREE.Vector3();
         this.vertex = new THREE.Vector3();
-
         this.gatesToClose;
-
         this.secondPlayer;
         this.secondPlayerOldX;
         this.secondPlayerOldZ;
@@ -86,6 +86,7 @@ class Game {
         this.scene.add(this.player);
 
         this.secondPlayer = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), this.boxMaterial);
+        this.nick = new THREE.Object3D();
 
         this.narutoAnimation; // animation 1
         this.jumpAnimation; // animation 2
@@ -161,21 +162,6 @@ class Game {
         });
 
         this.init();
-    }
-
-    clickAnObject() {
-        if (this.shown) {
-            if (this.canClick) {
-                if (this.clickObject.name == "keypad") {
-                    Ui.displayKeypad();
-                    this.shown = false;
-                } else if (this.clickObject.name == "look") {
-                    this.socket.emit("showCodes");
-                } else if (this.clickObject.name == "mirror") {
-                    this.socket.emit("mirrorTurn", this.clickObject.uid);
-                }
-            }
-        }
     }
 
     async init() {
@@ -270,6 +256,20 @@ class Game {
         }
 
         this.render();
+    }
+    clickAnObject() {
+        if (this.shown) {
+            if (this.canClick) {
+                if (this.clickObject.name == "keypad") {
+                    Ui.displayKeypad();
+                    this.shown = false;
+                } else if (this.clickObject.name == "look") {
+                    this.socket.emit("showCodes");
+                } else if (this.clickObject.name == "mirror") {
+                    this.socket.emit("mirrorTurn", this.clickObject.uid);
+                }
+            }
+        }
     }
 
     onKeyDown = (event) => {
@@ -393,6 +393,25 @@ class Game {
         this.LevelThree.setSide(this.side);
         this.Levelfour.setMirrors(x.mirrorsCorrect);
     };
+    setNicks(x) {
+        let i = 0;
+        if (this.side == 1) i = 1;
+        const loader = new FontLoader();
+        loader.load("https://threejs.org/examples/fonts/helvetiker_regular.typeface.json", (font) => {
+            const material = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+            const geometry = new TextGeometry(x[i], {
+                font: font,
+                size: 1,
+                height: 0.3,
+                curveSegments: 12,
+            });
+
+            let nick = new THREE.Mesh(geometry, material);
+            this.nick.add(nick);
+            nick.position.set(-x[i].length / 2, 0, -0.5);
+            this.scene.add(this.nick);
+        });
+    }
 
     moveScnd = (pos) => {
         this.secondPlayer.position.set(pos.x, pos.y, pos.z);
@@ -400,33 +419,37 @@ class Game {
         if (pos.player != this.side) {
             this.secondPlayerSprint = pos.sprint;
         }
+        this.nick.position.set(pos.x, pos.y + 20, pos.z);
+        this.nick.rotation.y = pos.rot + Math.PI;
     };
 
     animate = () => {
         if (this.secondPlayer.position.y != 0 || this.jumpBuffor > 0) {
             if (this.secondPlayer.position.y != 0) {
                 this.jumpBuffor = 3;
-            }
-            else {
+            } else {
                 this.jumpBuffor--;
             }
             this.changeAnimation(2);
-        }
-        else if (Math.abs(this.secondPlayer.position.x - this.secondPlayerOldX) > 0.2 || Math.abs(this.secondPlayer.position.z - this.secondPlayerOldZ) > 0.2 || this.walkBuffor > 0) {
-            if (Math.abs(this.secondPlayer.position.x - this.secondPlayerOldX) > 0.2 || Math.abs(this.secondPlayer.position.z - this.secondPlayerOldZ) > 0.2) {
+        } else if (
+            Math.abs(this.secondPlayer.position.x - this.secondPlayerOldX) > 0.2 ||
+            Math.abs(this.secondPlayer.position.z - this.secondPlayerOldZ) > 0.2 ||
+            this.walkBuffor > 0
+        ) {
+            if (
+                Math.abs(this.secondPlayer.position.x - this.secondPlayerOldX) > 0.2 ||
+                Math.abs(this.secondPlayer.position.z - this.secondPlayerOldZ) > 0.2
+            ) {
                 this.walkBuffor = 3;
-            }
-            else {
+            } else {
                 this.walkBuffor--;
             }
             if (this.secondPlayerSprint) {
                 this.changeAnimation(1);
-            }
-            else {
+            } else {
                 this.changeAnimation(4);
             }
-        }
-        else {
+        } else {
             this.changeAnimation(3);
         }
 
@@ -435,7 +458,7 @@ class Game {
     };
 
     whichAnimation = (anim) => {
-        if      (anim == 1) return this.narutoAnimation;
+        if (anim == 1) return this.narutoAnimation;
         else if (anim == 2) return this.jumpAnimation;
         else if (anim == 3) return this.stayAnimation;
         else if (anim == 4) return this.slowrunAnimation;
@@ -447,7 +470,6 @@ class Game {
             this.whichAnimation(anim).play();
             this.whichAnimation(this.lastAnimation).stop();
             this.lastAnimation = anim;
-            
         }
     };
 
@@ -457,11 +479,6 @@ class Game {
         const time = performance.now();
 
         if (this.controls.isLocked === true) {
-
-            
-            //console.log(this.player.position.x);
-            //console.log(this.player.position.z);
-
             if (this.isSpace == true) {
                 if (this.canJump === true) this.velocity.y = 120;
                 this.canJump = false;
@@ -481,7 +498,6 @@ class Game {
 
             if (this.moveForward || this.moveBackward) this.velocity.z -= this.direction.z * 400.0 * delta;
             if (this.moveLeft || this.moveRight) this.velocity.x -= this.direction.x * 400.0 * delta;
-
 
             let oldX = this.player.position.x;
             let oldZ = this.player.position.z;

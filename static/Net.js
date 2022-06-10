@@ -23,6 +23,9 @@ class Net {
             document.getElementById("keypad").close();
             game.shown = true;
         });
+        this.socket.on("setNickNames", (x) => {
+            game.setNicks(x);
+        });
     }
     login(username) {
         this.socket.emit("login", username);

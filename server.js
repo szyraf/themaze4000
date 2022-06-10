@@ -50,6 +50,7 @@ io.on("connection", (socket) => {
                                 answer: doc.answer,
                                 mirrorsCorrect: mirrorsCorrect.mirrors,
                             });
+                            if (tab.length == 2) io.emit("setNickNames", tab);
                         });
                     });
                 }
