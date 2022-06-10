@@ -51,6 +51,7 @@ class Game {
         this.secondPlayerOldX;
         this.secondPlayerOldZ;
         this.secondPlayerSprint = false;
+        this.jumpBuffor = 3;
 
         this.mixer;
         this.mixer2;
@@ -301,7 +302,7 @@ class Game {
                 break;
         }
         if (event.shiftKey == true) {
-            this.sprint = 1.5;
+            this.sprint = 1.3;
         }
     };
 
@@ -403,18 +404,24 @@ class Game {
     };
 
     animate = () => {
-        if (this.secondPlayer.position.y != 0) {
+        if (this.secondPlayer.position.y != 0 || this.jumpBuffor > 0) {
+            if (this.secondPlayer.position.y != 0) {
+                this.jumpBuffor = 3;
+            }
+            else {
+                this.jumpBuffor--;
+            }
             this.changeAnimation(2);
-        } else if (
-            this.secondPlayer.position.x != this.secondPlayerOldX ||
-            this.secondPlayer.position.z != this.secondPlayerOldZ
-        ) {
+        }
+        else if (this.secondPlayer.position.x != this.secondPlayerOldX || this.secondPlayer.position.z != this.secondPlayerOldZ) {
             if (this.secondPlayerSprint) {
                 this.changeAnimation(1);
-            } else {
+            }
+            else {
                 this.changeAnimation(4);
             }
-        } else {
+        }
+        else {
             this.changeAnimation(3);
         }
 
@@ -423,7 +430,7 @@ class Game {
     };
 
     whichAnimation = (anim) => {
-        if (anim == 1) return this.narutoAnimation;
+        if      (anim == 1) return this.narutoAnimation;
         else if (anim == 2) return this.jumpAnimation;
         else if (anim == 3) return this.stayAnimation;
         else if (anim == 4) return this.slowrunAnimation;
@@ -444,6 +451,10 @@ class Game {
         const time = performance.now();
 
         if (this.controls.isLocked === true) {
+
+            console.log(this.player.position.x);
+            console.log(this.player.position.z);
+
             if (this.isSpace == true) {
                 if (this.canJump === true) this.velocity.y = 120;
                 this.canJump = false;
@@ -452,8 +463,10 @@ class Game {
             if (deltaNoSprint >= 0.1) deltaNoSprint = 0.1;
             const delta = deltaNoSprint * this.sprint;
 
-            this.velocity.x -= this.velocity.x * 7.5 * delta;
-            this.velocity.z -= this.velocity.z * 7.5 * delta;
+            //this.velocity.x -= this.velocity.x * 7.5 * delta;
+            //this.velocity.z -= this.velocity.z * 7.5 * delta;
+            this.velocity.x = 0;
+            this.velocity.z = 0;
 
             this.velocity.y -= 9.8 * 40.0 * deltaNoSprint; // 100.0 = mass
 
@@ -461,8 +474,12 @@ class Game {
             this.direction.x = Number(this.moveRight) - Number(this.moveLeft);
             this.direction.normalize(); // this ensures consistent movements in all directions
 
-            if (this.moveForward || this.moveBackward) this.velocity.z -= this.direction.z * 400.0 * delta;
-            if (this.moveLeft || this.moveRight) this.velocity.x -= this.direction.x * 400.0 * delta;
+            //if (this.moveForward || this.moveBackward) this.velocity.z -= this.direction.z * 400.0 * delta;
+            //if (this.moveLeft || this.moveRight) this.velocity.x -= this.direction.x * 400.0 * delta;
+
+            if (this.moveForward || this.moveBackward) this.velocity.z -= this.direction.z * 3000.0 * delta;
+            if (this.moveLeft || this.moveRight) this.velocity.x -= this.direction.x * 3000.0 * delta;
+
 
             let oldX = this.player.position.x;
             let oldZ = this.player.position.z;
@@ -549,7 +566,7 @@ class Game {
             z: this.player.position.z,
             rot: this.playerRotationY,
             player: this.side,
-            sprint: this.sprint == 1.5,
+            sprint: this.sprint == 1.3,
         });
 
         this.renderer.render(this.scene, this.camera);
