@@ -52,6 +52,7 @@ class Game {
         this.secondPlayerOldZ;
         this.secondPlayerSprint = false;
         this.jumpBuffor = 3;
+        this.walkBuffor = 3;
 
         this.mixer;
         this.mixer2;
@@ -300,7 +301,7 @@ class Game {
                 break;
         }
         if (event.shiftKey == true) {
-            this.sprint = 1.3;
+            this.sprint = 1.5;
         }
     };
 
@@ -411,7 +412,13 @@ class Game {
             }
             this.changeAnimation(2);
         }
-        else if (this.secondPlayer.position.x != this.secondPlayerOldX || this.secondPlayer.position.z != this.secondPlayerOldZ) {
+        else if (Math.abs(this.secondPlayer.position.x - this.secondPlayerOldX) > 0.2 || Math.abs(this.secondPlayer.position.z - this.secondPlayerOldZ) > 0.2 || this.walkBuffor > 0) {
+            if (Math.abs(this.secondPlayer.position.x - this.secondPlayerOldX) > 0.2 || Math.abs(this.secondPlayer.position.z - this.secondPlayerOldZ) > 0.2) {
+                this.walkBuffor = 3;
+            }
+            else {
+                this.walkBuffor--;
+            }
             if (this.secondPlayerSprint) {
                 this.changeAnimation(1);
             }
@@ -436,10 +443,11 @@ class Game {
 
     changeAnimation = (anim) => {
         if (this.lastAnimation != anim) {
+            this.whichAnimation(anim).reset();
+            this.whichAnimation(anim).play();
             this.whichAnimation(this.lastAnimation).stop();
             this.lastAnimation = anim;
-            this.whichAnimation(this.lastAnimation).reset();
-            this.whichAnimation(this.lastAnimation).play();
+            
         }
     };
 
@@ -450,8 +458,9 @@ class Game {
 
         if (this.controls.isLocked === true) {
 
-            console.log(this.player.position.x);
-            console.log(this.player.position.z);
+            
+            //console.log(this.player.position.x);
+            //console.log(this.player.position.z);
 
             if (this.isSpace == true) {
                 if (this.canJump === true) this.velocity.y = 120;
@@ -461,10 +470,8 @@ class Game {
             if (deltaNoSprint >= 0.1) deltaNoSprint = 0.1;
             const delta = deltaNoSprint * this.sprint;
 
-            //this.velocity.x -= this.velocity.x * 7.5 * delta;
-            //this.velocity.z -= this.velocity.z * 7.5 * delta;
-            this.velocity.x = 0;
-            this.velocity.z = 0;
+            this.velocity.x -= this.velocity.x * 7.5 * delta;
+            this.velocity.z -= this.velocity.z * 7.5 * delta;
 
             this.velocity.y -= 9.8 * 40.0 * deltaNoSprint; // 100.0 = mass
 
@@ -472,11 +479,8 @@ class Game {
             this.direction.x = Number(this.moveRight) - Number(this.moveLeft);
             this.direction.normalize(); // this ensures consistent movements in all directions
 
-            //if (this.moveForward || this.moveBackward) this.velocity.z -= this.direction.z * 400.0 * delta;
-            //if (this.moveLeft || this.moveRight) this.velocity.x -= this.direction.x * 400.0 * delta;
-
-            if (this.moveForward || this.moveBackward) this.velocity.z -= this.direction.z * 3000.0 * delta;
-            if (this.moveLeft || this.moveRight) this.velocity.x -= this.direction.x * 3000.0 * delta;
+            if (this.moveForward || this.moveBackward) this.velocity.z -= this.direction.z * 400.0 * delta;
+            if (this.moveLeft || this.moveRight) this.velocity.x -= this.direction.x * 400.0 * delta;
 
 
             let oldX = this.player.position.x;
@@ -548,10 +552,10 @@ class Game {
 
                 this.canJump = true;
             }
-            if (this.mixer) this.mixer.update(delta);
-            if (this.mixer2) this.mixer2.update(delta);
-            if (this.mixer3) this.mixer3.update(delta);
-            if (this.mixer4) this.mixer4.update(delta);
+            if (this.mixer) this.mixer.update(deltaNoSprint);
+            if (this.mixer2) this.mixer2.update(deltaNoSprint);
+            if (this.mixer3) this.mixer3.update(deltaNoSprint);
+            if (this.mixer4) this.mixer4.update(deltaNoSprint);
 
             this.animate();
         }
@@ -564,7 +568,7 @@ class Game {
             z: this.player.position.z,
             rot: this.playerRotationY,
             player: this.side,
-            sprint: this.sprint == 1.3,
+            sprint: this.sprint == 1.5,
         });
 
         this.renderer.render(this.scene, this.camera);
