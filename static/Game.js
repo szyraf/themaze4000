@@ -98,7 +98,7 @@ class Game {
         const loader = new FBXLoader();
         loader.setPath("./models/player/");
         loader.load("ybot.fbx", (fbx) => {
-            fbx.scale.setScalar(0.1);
+            fbx.scale.setScalar(0.062);
             fbx.traverse((c) => {
                 c.castShadow = true;
             });
@@ -419,8 +419,9 @@ class Game {
         if (pos.player != this.side) {
             this.secondPlayerSprint = pos.sprint;
         }
-        this.nick.position.set(pos.x, pos.y + 20, pos.z);
-        this.nick.rotation.y = pos.rot + Math.PI;
+        this.nick.position.set(pos.x, pos.y + 12, pos.z);
+        if (this.side == 2) this.nick.rotation.y = -this.camera.rotation.y + Math.PI;
+        else this.nick.rotation.y = this.camera.rotation.y;
     };
 
     animate = () => {

@@ -71,17 +71,33 @@ class Levelone {
             gltf.scene.traverse((c) => {
                 c.castShadow = true;
             });
-            gltf.scene.position.set(positions.keypad1.x, positions.keypad1.y, positions.keypad1.z);
+            gltf.scene.position.set(
+                positions.levelone.keypad1.x,
+                positions.levelone.keypad1.y,
+                positions.levelone.keypad1.z
+            );
 
             gltf.scene.rotation.y = 1.5 * Math.PI;
             gltf.scene.scale.set(50, 50, 50);
 
             this.keypadOne = gltf.scene;
             const clone = this.keypadOne.clone();
-            clone.position.set(positions.keypad2.x, positions.keypad2.y, positions.keypad2.z);
+            clone.position.set(
+                positions.levelone.keypad2.x,
+                positions.levelone.keypad2.y,
+                positions.levelone.keypad2.z
+            );
             this.keypadTwo = clone;
-            this.hitboxOne.position.set(positions.keypad1.x, positions.keypad1.y, positions.keypad1.z);
-            this.hitboxTwo.position.set(positions.keypad2.x, positions.keypad2.y, positions.keypad2.z);
+            this.hitboxOne.position.set(
+                positions.levelone.keypad1.x,
+                positions.levelone.keypad1.y,
+                positions.levelone.keypad1.z
+            );
+            this.hitboxTwo.position.set(
+                positions.levelone.keypad2.x,
+                positions.levelone.keypad2.y,
+                positions.levelone.keypad2.z
+            );
             scene.add(this.keypadOne);
             scene.add(this.keypadTwo);
             scene.add(this.hitboxOne);
