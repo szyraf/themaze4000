@@ -9,13 +9,14 @@ class Levelone {
         this.keypadTwo;
         this.code = "";
         this.answer = "";
-        this.codeText;
+
         this.lookandsay;
         this.hint;
         this.loader = new FontLoader();
         const loaderer = new GLTFLoader();
         const geometry = new THREE.BoxGeometry(3, 3, 2);
         const material = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide, visible: false });
+        this.codeText = new THREE.Mesh(geometry, material);
         this.hitboxOne = new THREE.Mesh(geometry, material);
         this.hitboxOne.name = "keypad";
         this.hitboxTwo = this.hitboxOne.clone();
