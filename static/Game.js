@@ -216,7 +216,7 @@ class Game {
         );
 
         this.allWalls = [];
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < 4; i++) {
             let loader = new THREE.ObjectLoader();
             let walls = await loader.loadAsync("./maps/scene.json");
             walls.children.forEach((el) => {
