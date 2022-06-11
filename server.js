@@ -51,8 +51,8 @@ io.on("connection", (socket) => {
                                 mirrorsCorrect: mirrorsCorrect.mirrors,
                             });
                             if (tab.length == 2) {
+                                startCountdown();
                                 io.emit("setNickNames", tab);
-                                //startCountdown();
                             }
                         });
                     });
@@ -118,32 +118,30 @@ io.on("connection", (socket) => {
             }
         });
     });
+    socket.on("openLevelFiveDoors", () => {
+        base.findOne({ name: "levelFiveDoors" }, function (err, doc) {
+            let open = doc.open;
+            open++;
+            console.log(open);
+            if (open == 2) {
+                io.emit("openLevelFiveDoors");
+                clearInterval(countDown);
+            } else {
+                base.update({ name: "levelFiveDoors" }, { $set: { open: open } }, function (err, newDoc) {});
+            }
+        });
+    });
     socket.on("mirrorTurn", (id) => {
         console.log(id);
         io.emit("mirrorTurn", id);
     });
     socket.on("reset", (socket) => {
+        clearInterval(countDown);
         base.update({ name: "users" }, { $set: { players: [] } }, function (err, newDoc) {});
-        // base.update(
-        //     {
-        //         name: "position",
-        //     },
-        //     {
-        //         $set: {
-        //             positions: {
-        //                 keypad1: { x: -200, y: 10, z: -90 },
-        //                 keypad2: { x: -200, y: 10, z: -190 },
-        //                 p1: { x: -40, y: 0, z: -70 },
-        //                 p2: { x: -40, y: 0, z: -180 },
-        //             },
-        //         },
-        //     },
-        //     function (err, newDoc) {
-        //         console.log(newDoc);
-        //     }
-        // );
-        base.update({ name: "levelThreeDoors" }, { $set: { open: 0 } }, function (err, newDoc) {});
         base.update({ name: "levelTwoDoors" }, { $set: { open: 0 } }, function (err, newDoc) {});
+        base.update({ name: "levelThreeDoors" }, { $set: { open: 0 } }, function (err, newDoc) {});
+        base.update({ name: "levelFiveDoors" }, { $set: { open: 0 } }, function (err, newDoc) {});
+
         Math.floor(Math.random() * (3 - 1)) + 1;
         let code1 = "";
         let code2 = "";
@@ -198,8 +196,6 @@ io.on("connection", (socket) => {
 function startCountdown() {
     let sec = 1800;
     countDown = setInterval(function () {
-        console.log(sec);
-
         let min = Math.floor(sec / 60),
             remSec = sec % 60;
 
@@ -214,7 +210,6 @@ function startCountdown() {
             sec = sec - 1;
         } else {
             clearInterval(countDown);
-
             console.log("czas skończony");
         }
     }, 1000);

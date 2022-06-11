@@ -1,8 +1,9 @@
 import Mirror from "../Mirror.js";
 import { GLTFLoader } from "GLTFLoader";
 import Doors from "../Doors.js";
+import TeleportingPlate from "../TeleportingPlate.js";
 class Levelfour {
-    constructor(positions, scene, clickable, socket, doors) {
+    constructor(positions, scene, clickable, socket, doors, objects, player, camera) {
         this.mirrorsTab = positions.levelfour.mirrorPositions;
         this.doors1 = new Doors(
             positions.levelfour.doors1.x,
@@ -55,6 +56,31 @@ class Levelfour {
         );
         laser.position.set(75, 8, 75);
         this.allMirrors.add(laser);
+
+        this.tp1 = new TeleportingPlate(
+            positions.levelfour.tpPlate1.x,
+            positions.levelfour.tpPlate1.z,
+            positions.levelfour.tpPlate1.x2,
+            positions.levelfour.tpPlate1.z2,
+            player,
+            camera
+        );
+        this.tp2 = new TeleportingPlate(
+            positions.levelfour.tpPlate2.x,
+            positions.levelfour.tpPlate2.z,
+            positions.levelfour.tpPlate2.x2,
+            positions.levelfour.tpPlate2.z2,
+            player,
+            camera
+        );
+
+        scene.add(this.tp1);
+        scene.add(this.tp1.plate);
+        objects.push(this.tp1);
+
+        scene.add(this.tp2);
+        scene.add(this.tp2.plate);
+        objects.push(this.tp2);
 
         loader.load("../models/mirror/scene.gltf", (gltf) => {
             gltf.scene.traverse((c) => {

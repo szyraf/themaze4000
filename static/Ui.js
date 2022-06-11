@@ -1,6 +1,7 @@
 class Ui {
     constructor(game, net) {
         document.getElementById("loginScreen").showModal();
+
         document.getElementById("login").addEventListener("click", function () {
             if (
                 document.getElementById("username").value.toString() != "" &&
@@ -47,6 +48,9 @@ class Ui {
         document.getElementById("code").addEventListener("input", function () {
             this.value = this.value.replace(/[e\+\-]/gi, "");
         });
+        document.getElementById("over").addEventListener("click", function () {
+            window.location.reload();
+        });
     }
     static killModal() {
         document.getElementById("loginScreen").close();
@@ -68,7 +72,13 @@ class Ui {
         document.getElementById("code").focus();
     }
     static setTimer(x) {
+        if (x == "01:00") document.getElementById("clock").style.color = "red";
         document.getElementById("clock").innerText = x;
+        if (x == "00:00") {
+            document.exitPointerLock();
+            document.getElementById("looser").showModal();
+            document.getElementById("over").blur();
+        }
     }
 }
 export default Ui;

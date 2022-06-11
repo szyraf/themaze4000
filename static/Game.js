@@ -10,6 +10,7 @@ import Levelone from "./levels/Levelone.js";
 import Leveltwo from "./levels/Leveltwo.js";
 import LevelThree from "./levels/LevelThree.js";
 import Levelfour from "./levels/Levelfour.js";
+import Levelfive from "./levels/Levelfive.js";
 import SuperGate from "./SuperGate.js";
 import Ui from "./Ui.js";
 import { FBXLoader } from "FBXLoader";
@@ -38,6 +39,7 @@ class Game {
         this.Leveltwo;
         this.LevelThree;
         this.Levelfour;
+        this.Levelfive;
         this.canClick = false;
         this.clickObject = null;
         this.shown = true;
@@ -86,7 +88,7 @@ class Game {
         this.player = new THREE.Mesh(this.boxGeomeplayer, this.boxMaterial);
         this.scene.add(this.player);
 
-        this.secondPlayer = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), this.boxMaterial);
+        this.secondPlayer = new THREE.Mesh(new THREE.BoxGeometry(20, 10, 20), this.boxMaterial);
         this.nick = new THREE.Object3D();
 
         this.narutoAnimation; // animation 1
@@ -194,13 +196,30 @@ class Game {
             this.camera,
             this.doors
         );
-        this.Levelfour = new Levelfour(this.positions, this.scene, this.clickable, this.socket, this.doors);
+        this.Levelfour = new Levelfour(
+            this.positions,
+            this.scene,
+            this.clickable,
+            this.socket,
+            this.doors,
+            this.objects,
+            this.player,
+            this.camera
+        );
+        this.Levelfive = new Levelfive(
+            this.positions,
+            this.scene,
+            this.clickable,
+            this.socket,
+            this.doors,
+            this.objects
+        );
 
         this.allWalls = [];
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 5; i++) {
             let loader = new THREE.ObjectLoader();
-            this.walls = await loader.loadAsync("./maps/scene.json");
-            this.walls.children.forEach((el) => {
+            let walls = await loader.loadAsync("./maps/scene.json");
+            walls.children.forEach((el) => {
                 if (el.name != "szyba") {
                     let texture = new THREE.TextureLoader().load("./textures/wall.png");
                     texture.wrapS = THREE.RepeatWrapping;
@@ -221,16 +240,16 @@ class Game {
                     el.material.needsUpdate = true;
                 }
             });
-            this.walls.position.x = -i * 20 * 12;
-            this.scene.add(this.walls);
-            this.allWalls.push(this.walls);
+            walls.position.x = -i * 20 * 12;
+            this.scene.add(walls);
+            this.allWalls.push(walls);
 
             // levels
 
             loader = new THREE.ObjectLoader();
-            if (i == 0 || i == 2 || i == 3) {
-                this.walls = await loader.loadAsync("./maps/level" + (i + 1) + ".json");
-                this.walls.children.forEach((el) => {
+            if (i == 0 || i == 2 || i == 3 || i == 4) {
+                walls = await loader.loadAsync("./maps/level" + (i + 1) + ".json");
+                walls.children.forEach((el) => {
                     if (el.name != "szyba") {
                         let texture = new THREE.TextureLoader().load("./textures/wall.png");
                         texture.wrapS = THREE.RepeatWrapping;
@@ -251,22 +270,25 @@ class Game {
                         el.material.needsUpdate = true;
                     }
                 });
-                this.walls.position.x = -i * 20 * 12;
-                this.scene.add(this.walls);
-                this.allWalls.push(this.walls);
+                walls.position.x = -i * 20 * 12;
+                if (i == 4) {
+                    walls.position.x = 530;
+                }
+                this.scene.add(walls);
+                this.allWalls.push(walls);
             }
         }
-        let superGate = new SuperGate(-50, -70, 0, false, "yellow", -80, 10, -80, this.socket);
-        this.scene.add(superGate);
-        this.doors.push(superGate);
-        this.scene.add(superGate.button);
-        this.clickable.push(superGate.button);
+        // let superGate = new SuperGate(-50, -70, 0, false, "yellow", -80, 10, -80, this.socket);
+        // this.scene.add(superGate);
+        // this.doors.push(superGate);
+        // this.scene.add(superGate.button);
+        // this.clickable.push(superGate.button);
 
-        let superGate2 = new SuperGate(-60, -90, 1, true, "blue", -90, 10, -100, this.socket);
-        this.scene.add(superGate2);
-        this.doors.push(superGate2);
-        this.scene.add(superGate2.button);
-        this.clickable.push(superGate2.button);
+        // let superGate2 = new SuperGate(-60, -90, 1, true, "blue", -90, 10, -100, this.socket);
+        // this.scene.add(superGate2);
+        // this.doors.push(superGate2);
+        // this.scene.add(superGate2.button);
+        // this.clickable.push(superGate2.button);
 
         this.render();
     }
@@ -313,6 +335,13 @@ class Game {
                 break;
             case "Space":
                 this.isSpace = true;
+                break;
+            case "KeyJ":
+                console.log(this.player.position);
+                break;
+            case "KeyP":
+                this.player.position.set(256.42499720219473, 0, -43.0093429382743);
+                this.camera.position.set(256.42499720219473, 0, -43.0093429382743);
                 break;
         }
         if (event.shiftKey == true) {
@@ -373,6 +402,7 @@ class Game {
     };
 
     isOnObject() {
+        //return false;
         for (let i = 0; i < this.allWalls.length; i++) {
             for (let j = 0; j < this.allWalls[i].children.length; j++) {
                 if (this.detectCollisionCubes(this.player, this.allWalls[i].children[j])) return true;
@@ -397,11 +427,9 @@ class Game {
         if (x.player == 1) {
             this.camera.position.set(this.positions.p1.x, this.positions.p1.y + 10, this.positions.p1.z);
             this.player.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
-            //this.secondPlayer.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
         } else {
             this.camera.position.set(this.positions.p2.x, this.positions.p2.y + 10, this.positions.p2.z);
             this.player.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
-            // this.secondPlayer.position.set(this.positions.p1.x, this.positions.p1.y, this.positions.p1.z);
         }
 
         this.Levelone.setCodes(x.code, x.answer);
@@ -530,7 +558,9 @@ class Game {
 
             this.playerRotationY = this.controls.getDirection()._y;
 
-            if (this.isOnObject() === true) {
+            let ison = this.isOnObject();
+
+            if (ison === true) {
                 this.controls.moveRight(this.velocity.x * delta);
                 this.controls.moveForward(this.velocity.z * delta);
                 this.player.position.x = this.controls.getObject().position.x;
@@ -542,12 +572,12 @@ class Game {
                 this.camera.position.x = newX;
                 this.player.position.z = oldZ;
                 this.camera.position.z = oldZ;
-                if (this.isOnObject()) {
+                if (ison) {
                     this.player.position.x = oldX;
                     this.camera.position.x = oldX;
                     this.player.position.z = newZ;
                     this.camera.position.z = newZ;
-                    if (this.isOnObject()) {
+                    if (ison) {
                         this.player.position.x = oldX;
                         this.camera.position.z = oldX;
                         this.player.position.z = oldZ;
