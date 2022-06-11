@@ -558,9 +558,7 @@ class Game {
 
             this.playerRotationY = this.controls.getDirection()._y;
 
-            let ison = this.isOnObject();
-
-            if (ison === true) {
+            if (this.isOnObject() === true) {
                 this.controls.moveRight(this.velocity.x * delta);
                 this.controls.moveForward(this.velocity.z * delta);
                 this.player.position.x = this.controls.getObject().position.x;
@@ -572,12 +570,12 @@ class Game {
                 this.camera.position.x = newX;
                 this.player.position.z = oldZ;
                 this.camera.position.z = oldZ;
-                if (ison) {
+                if (this.isOnObject()) {
                     this.player.position.x = oldX;
                     this.camera.position.x = oldX;
                     this.player.position.z = newZ;
                     this.camera.position.z = newZ;
-                    if (ison) {
+                    if (this.isOnObject()) {
                         this.player.position.x = oldX;
                         this.camera.position.z = oldX;
                         this.player.position.z = oldZ;
