@@ -144,21 +144,7 @@ class Game {
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
         this.scene.add(ambientLight);
 
-        window.addEventListener("mousemove", (e) => {
-            this.mouseVector.x = (window.innerWidth / 2 / window.innerWidth) * 2 - 1;
-            this.mouseVector.y = -(window.innerHeight / 2 / window.innerHeight) * 2 + 1;
-            this.raycasterForMouse.setFromCamera(this.mouseVector, this.camera);
-            const intersects = this.raycasterForMouse.intersectObjects(this.clickable);
-            if (intersects.length > 0 && intersects[0].distance < 10) {
-                this.canClick = true;
-                this.clickObject = intersects[0].object;
-                Ui.biggerKropka();
-            } else {
-                this.canClick = false;
-                this.clickObject = null;
-                Ui.smallerKropka();
-            }
-        });
+        
 
         window.addEventListener("mousedown", (e) => {
             this.clickAnObject();
@@ -278,20 +264,31 @@ class Game {
                 this.allWalls.push(walls);
             }
         }
-        // let superGate = new SuperGate(-50, -70, 0, false, "yellow", -80, 10, -80, this.socket);
-        // this.scene.add(superGate);
-        // this.doors.push(superGate);
-        // this.scene.add(superGate.button);
-        // this.clickable.push(superGate.button);
-
-        // let superGate2 = new SuperGate(-60, -90, 1, true, "blue", -90, 10, -100, this.socket);
-        // this.scene.add(superGate2);
-        // this.doors.push(superGate2);
-        // this.scene.add(superGate2.button);
-        // this.clickable.push(superGate2.button);
 
         this.render();
     }
+
+    checkObject() {
+        this.mouseVector.x = (window.innerWidth / 2 / window.innerWidth) * 2 - 1;
+        this.mouseVector.y = -(window.innerHeight / 2 / window.innerHeight) * 2 + 1;
+        this.raycasterForMouse.setFromCamera(this.mouseVector, this.camera);
+        const intersects = this.raycasterForMouse.intersectObjects([
+            ...this.clickable,
+            ...this.allWalls[8].children,
+        ]);
+        if (intersects.length > 0 && this.clickable.indexOf(intersects[0].object) > -1) {
+            if (intersects[0].distance < 10) {
+                this.canClick = true;
+                this.clickObject = intersects[0].object;
+                Ui.biggerKropka();
+            }
+        } else {
+            this.canClick = false;
+            this.clickObject = null;
+            Ui.smallerKropka();
+        }
+    }
+
     clickAnObject() {
         if (this.shown) {
             if (this.canClick) {
@@ -526,6 +523,7 @@ class Game {
         const time = performance.now();
 
         if (this.controls.isLocked === true) {
+            this.checkObject(); // mousemove wcześniej
             if (this.isSpace == true) {
                 if (this.canJump === true) this.velocity.y = 120;
                 this.canJump = false;
