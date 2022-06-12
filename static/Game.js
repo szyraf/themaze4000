@@ -24,6 +24,7 @@ class Game {
         this.box;
         this.socket = socket;
         this.objects = [];
+        this.betterPlates = [];
         this.collidableMesh = [];
         this.positions;
         this.moveForward = false;
@@ -180,7 +181,8 @@ class Game {
             this.gates,
             this.player,
             this.camera,
-            this.doors
+            this.doors,
+            this.betterPlates
         );
         this.Levelfour = new Levelfour(
             this.positions,
@@ -421,6 +423,13 @@ class Game {
         return false;
     }
 
+    isOnBetterPlate() {
+        for (let i = 0; i < this.betterPlates.length; i++) {
+            if (this.detectCollisionCubes(this.player, this.betterPlates[i])) return i;
+        }
+        return false;
+    }
+
     logged = (x) => {
         this.side = x.player;
         if (x.player == 1) {
@@ -587,16 +596,21 @@ class Game {
             }
 
             // tutaj dopiero
-            this.raycaster.ray.origin.copy(this.player.position);
-            const intersections = this.raycaster.intersectObjects(this.objects, false);
-
             if (this.isOnGate() !== false) {
                 this.socket.emit("kill3", this.isOnGate());
             }
 
+            this.raycaster.ray.origin.copy(this.player.position);
+            const intersections = this.raycaster.intersectObjects(this.objects, false);
             if (intersections.length > 0) {
-                this.gatesToClose = intersections[0].object.onTouch();
-            } else {
+                intersections[0].object.onTouch();
+            }
+
+            let isOn = this.isOnBetterPlate()
+            if (isOn !== false) {
+                this.gatesToClose = this.betterPlates[isOn].onTouch();
+            } 
+            else {
                 if (this.gatesToClose != undefined) {
                     this.socket.emit("closeGates", this.gatesToClose);
                     this.gatesToClose = undefined;

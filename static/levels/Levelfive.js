@@ -56,7 +56,7 @@ class Levelfive {
             [520, -195, true,  "purple", 209, 10, -300], // 1
             [460, -195, true,  "green",  51,  10, -290], // 2
             [440, -125, true,  "cyan",   229, 10, -150], // 3
-            [505, -310, false, "orange", 211, 10, -120], // 4
+            [505, -310, false, "pink",   211, 10, -120], // 4
         ];
 
         for (let i = 0; i < gatesPositions.length; i++) {

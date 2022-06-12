@@ -3,7 +3,7 @@ import BetterPressurePlate from "../BetterPressurePlate.js";
 import Doors from "../Doors.js";
 import DoorOpeningPlate from "../DoorOpeningPlate.js";
 class LevelThree {
-    constructor(positions, scene, objects, socket, gates, player, camera, doors) {
+    constructor(positions, scene, objects, socket, gates, player, camera, doors, betterPlates) {
         this.gates = [];
         this.pressureplates1 = [];
         this.pressureplates2 = [];
@@ -49,7 +49,7 @@ class LevelThree {
                 this.platesPositions1[i][3],
                 socket
             );
-            objects.push(this.pressureplate);
+            betterPlates.push(this.pressureplate);
             scene.add(this.pressureplate); // hitbox
             scene.add(this.pressureplate.plate); // texturka
             this.pressureplates1[i] = this.pressureplate;
@@ -65,7 +65,7 @@ class LevelThree {
                 this.platesPositions2[i][3],
                 socket
             );
-            objects.push(this.pressureplate);
+            betterPlates.push(this.pressureplate);
             scene.add(this.pressureplate); // hitbox
             scene.add(this.pressureplate.plate); // texturka
             this.pressureplates2[i] = this.pressureplate;
