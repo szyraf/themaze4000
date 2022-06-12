@@ -406,10 +406,7 @@ class Game {
         for (let i = 0; i < this.allWalls.length; i++) {
             for (let j = 0; j < this.allWalls[i].children.length; j++) {
                 if (this.detectCollisionCubes(this.player, this.allWalls[i].children[j])) {
-                    if (this.allWalls[i].children[j].uuid != "1c720aaf-f68d-475d-b3ad-d22b54955cdc") {
-                        console.log(this.allWalls[i].children[j]);
-                        return true;
-                    }
+                    return true;
                 }
             }
         }

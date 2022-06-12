@@ -6,3 +6,17 @@
 {"name":"levelFiveDoors","open":0,"_id":"qvJOpQDeLxHrcM5I"}
 {"name":"mirrorsCorrect","mirrors":[0,1,1,0,2,2,1,0,0,0,2,1,2],"_id":"r4b8z7ta5FX7enXi"}
 {"name":"users","players":["123","123123"],"_id":"rc9gQNoykpmIsXBA"}
+{"name":"users","players":[],"_id":"rc9gQNoykpmIsXBA"}
+{"name":"levelTwoDoors","open":0,"_id":"JTt1HgjIUS049w6i"}
+{"name":"levelThreeDoors","open":0,"_id":"g3CcMhnKGH2D023f"}
+{"name":"levelFiveDoors","open":0,"_id":"qvJOpQDeLxHrcM5I"}
+{"name":"codes","player":1,"code":"3112221322","answer":"132132111322","_id":"gKVve1CV0CO1LBjK"}
+{"name":"codes","player":2,"code":"3221222131","answer":"13221132111311","_id":"pbkMZkvTRXHc8bGF"}
+{"name":"users","players":["aa"],"_id":"rc9gQNoykpmIsXBA"}
+{"name":"users","players":[],"_id":"rc9gQNoykpmIsXBA"}
+{"name":"levelTwoDoors","open":0,"_id":"JTt1HgjIUS049w6i"}
+{"name":"levelThreeDoors","open":0,"_id":"g3CcMhnKGH2D023f"}
+{"name":"levelFiveDoors","open":0,"_id":"qvJOpQDeLxHrcM5I"}
+{"name":"codes","player":1,"code":"3211332131","answer":"1312212312111311","_id":"gKVve1CV0CO1LBjK"}
+{"name":"codes","player":2,"code":"3123312123","answer":"131112231112111213","_id":"pbkMZkvTRXHc8bGF"}
+{"name":"users","players":["aa"],"_id":"rc9gQNoykpmIsXBA"}
