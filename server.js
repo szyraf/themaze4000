@@ -96,6 +96,9 @@ io.on("connection", (socket) => {
     socket.on("openSuperGate", (id) => {
         io.emit("openSuperGate", id);
     });
+    socket.on("onDoorPlate", (id) => {
+        io.emit("onDoorPlate", id);
+    });
     socket.on("openLevelTwoDoors", () => {
         base.findOne({ name: "levelTwoDoors" }, function (err, doc) {
             let open = doc.open;
@@ -147,6 +150,7 @@ io.on("connection", (socket) => {
                         base.update({ name: "winners" }, { $set: { plays: winners } }, function (err3, newDoc) {});
                     });
                 });
+                base.update({ name: "levelFiveDoors" }, { $set: { open: open } }, function (err, newDoc) {});
             } else {
                 base.update({ name: "levelFiveDoors" }, { $set: { open: open } }, function (err, newDoc) {});
             }
