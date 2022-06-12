@@ -391,8 +391,6 @@ class Game {
     };
 
     isOnObject() {
-        return false;
-
         for (let i = 0; i < this.allWalls.length; i++) {
             for (let j = 0; j < this.allWalls[i].children.length; j++) {
                 if (this.detectCollisionCubes(this.player, this.allWalls[i].children[j])) return true;
