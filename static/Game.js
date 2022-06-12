@@ -216,7 +216,7 @@ class Game {
         );
 
         this.allWalls = [];
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 5; i++) {
             let loader = new THREE.ObjectLoader();
             let walls = await loader.loadAsync("./maps/scene.json");
             walls.children.forEach((el) => {
@@ -405,7 +405,12 @@ class Game {
         //return false;
         for (let i = 0; i < this.allWalls.length; i++) {
             for (let j = 0; j < this.allWalls[i].children.length; j++) {
-                if (this.detectCollisionCubes(this.player, this.allWalls[i].children[j])) return true;
+                if (this.detectCollisionCubes(this.player, this.allWalls[i].children[j])) {
+                    if (this.allWalls[i].children[j].uuid != "1c720aaf-f68d-475d-b3ad-d22b54955cdc") {
+                        console.log(this.allWalls[i].children[j]);
+                        return true;
+                    }
+                }
             }
         }
         for (let i = 0; i < this.doors.length; i++) {
