@@ -459,8 +459,6 @@ class Game {
             this.secondPlayerSprint = pos.sprint;
         }
         this.nick.position.set(pos.x, pos.y + 12, pos.z);
-        if (this.side == 2) this.nick.rotation.y = -this.camera.rotation.y + Math.PI;
-        else this.nick.rotation.y = this.camera.rotation.y;
     };
 
     animate = () => {
@@ -519,6 +517,8 @@ class Game {
         const time = performance.now();
 
         if (this.controls.isLocked === true) {
+            this.nick.rotation.y = -Math.atan2( this.secondPlayer.position.z - this.player.position.z, this.secondPlayer.position.x - this.player.position.x ) - (Math.PI / 2);
+
             this.checkObject(); // mousemove wcześniej
             if (this.isSpace == true) {
                 if (this.canJump === true) this.velocity.y = 120;
