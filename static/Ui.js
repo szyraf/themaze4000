@@ -80,5 +80,8 @@ class Ui {
             document.getElementById("over").blur();
         }
     }
+    static win(x) {
+        document.getElementById("clock").innerText = "Wygraliście! Zajęło wam to: " + x + " czasu!!!";
+    }
 }
 export default Ui;

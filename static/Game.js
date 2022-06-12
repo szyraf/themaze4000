@@ -332,10 +332,6 @@ class Game {
             case "KeyJ":
                 console.log(this.player.position);
                 break;
-            case "KeyP":
-                this.player.position.set(256.42499720219473, 0, -43.0093429382743);
-                this.camera.position.set(256.42499720219473, 0, -43.0093429382743);
-                break;
         }
         if (event.shiftKey == true) {
             this.sprint = 1.5;

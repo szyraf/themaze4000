@@ -1,7 +1,7 @@
 import Doors from "../Doors.js";
 import DoorOpeningPlate from "../DoorOpeningPlate.js";
 import SuperGate from "../SuperGate.js";
-
+import Ui from "../Ui.js";
 import { FontLoader, Font } from "FontLoader";
 import { TextGeometry } from "TextGeometry";
 class Levelfive {
@@ -49,6 +49,7 @@ class Levelfive {
         socket.on("openLevelFiveDoors", (x) => {
             this.doors1.open();
             this.doors2.open();
+            Ui.win(x);
             const loader = new FontLoader();
             loader.load("https://threejs.org/examples/fonts/helvetiker_regular.typeface.json", (font) => {
                 const material2 = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
@@ -67,24 +68,15 @@ class Levelfive {
         });
 
         let superGates = [];
-        let gatesPositions = [
-            [120, -275, true,  "yellow", 370, 10, -201], // A
-            [70,  -245, true,  "blue",   380, 10, -271], // B
-            [225, -180, false, "red",    529, 10, -150], // C
-            [520, -195, true,  "purple", 209, 10, -300], // 1
-            [460, -195, true,  "green",  51,  10, -290], // 2
-            [440, -125, true,  "cyan",   229, 10, -150], // 3
-            [505, -310, false, "pink",   211, 10, -120], // 4
-        ];
+        let gatesPositions = positions.levelfive.gates;
 
-        for (let i = 0; i < gatesPositions.length; i++) {
-            let tab = gatesPositions[i];
-            superGates[i] = new SuperGate(tab[0], tab[1], i, tab[2], tab[3], tab[4], tab[5], tab[6], socket);
-            scene.add(superGates[i]);
-            doors.push(superGates[i]);
-            scene.add(superGates[i].button);
-            clickable.push(superGates[i].button);
-        }
+        gatesPositions.forEach((tab, i) => {
+            let superGate = new SuperGate(tab[0], tab[1], i, tab[2], tab[3], tab[4], tab[5], tab[6], socket);
+            scene.add(superGate);
+            doors.push(superGate);
+            scene.add(superGate.button);
+            clickable.push(superGate.button);
+        });
     }
 }
 export default Levelfive;

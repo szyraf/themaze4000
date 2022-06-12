@@ -12,7 +12,10 @@ class SuperGate extends Gate {
         this.button.name = "superGateBtn";
         this.button.position.set(x2, y2, z2);
         socket.on("openSuperGate", (id) => {
-            if (id == this.uid) this.open();
+            if (id == this.uid) {
+                this.button.material.visible = false;
+                this.open();
+            }
         });
     }
 }

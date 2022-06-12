@@ -6,11 +6,13 @@ class DoorOpeningPlate extends PressurePlate {
         this.socket = socket;
         this.doors = doors;
         this.pressed = false;
+        this.plate.material.color.setHex(0xff0000);
     }
     onTouch() {
         if (!this.pressed) {
             this.socket.emit(this.doors);
             this.pressed = true;
+            this.plate.material.color.setHex(0x00ff00);
         }
     }
 }

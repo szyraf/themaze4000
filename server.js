@@ -8,6 +8,7 @@ const server = http.createServer(app);
 const { Server } = require("socket.io");
 const io = new Server(server);
 const Datastore = require("nedb");
+const { text } = require("express");
 const base = new Datastore({
     filename: "kolekcja.db",
     autoload: true,
@@ -125,8 +126,27 @@ io.on("connection", (socket) => {
             open++;
             console.log(open);
             if (open == 2) {
-                io.emit("openLevelFiveDoors", secs);
+                secs = 1800 - secs;
+                let min = Math.floor(secs / 60),
+                    remSec = secs % 60;
+
+                if (remSec < 10) {
+                    remSec = "0" + remSec;
+                }
+                if (min < 10) {
+                    min = "0" + min;
+                }
+                let text = min + ":" + remSec;
+                io.emit("openLevelFiveDoors", text);
                 clearInterval(countDown);
+                base.findOne({ name: "winners" }, function (err, doc) {
+                    let winners = doc.plays;
+                    base.findOne({ name: "users" }, function (err2, doc2) {
+                        let obj = { players: doc2.players, time: text };
+                        winners.push(obj);
+                        base.update({ name: "winners" }, { $set: { plays: winners } }, function (err3, newDoc) {});
+                    });
+                });
             } else {
                 base.update({ name: "levelFiveDoors" }, { $set: { open: open } }, function (err, newDoc) {});
             }
@@ -206,7 +226,7 @@ function startCountdown() {
         if (min < 10) {
             min = "0" + min;
         }
-        secs = min + ":" + remSec;
+        secs = sec;
         io.emit("clock", min + ":" + remSec);
         if (sec > 0) {
             sec = sec - 1;
