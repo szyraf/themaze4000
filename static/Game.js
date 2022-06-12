@@ -145,8 +145,6 @@ class Game {
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
         this.scene.add(ambientLight);
 
-        
-
         window.addEventListener("mousedown", (e) => {
             this.clickAnObject();
         });
@@ -266,7 +264,6 @@ class Game {
                 this.allWalls.push(walls);
             }
         }
-
         this.render();
     }
 
@@ -274,10 +271,7 @@ class Game {
         this.mouseVector.x = (window.innerWidth / 2 / window.innerWidth) * 2 - 1;
         this.mouseVector.y = -(window.innerHeight / 2 / window.innerHeight) * 2 + 1;
         this.raycasterForMouse.setFromCamera(this.mouseVector, this.camera);
-        const intersects = this.raycasterForMouse.intersectObjects([
-            ...this.clickable,
-            ...this.allWalls[8].children,
-        ]);
+        const intersects = this.raycasterForMouse.intersectObjects([...this.clickable, ...this.allWalls[8].children]);
         if (intersects.length > 0 && this.clickable.indexOf(intersects[0].object) > -1) {
             if (intersects[0].distance < 10) {
                 this.canClick = true;
@@ -401,12 +395,9 @@ class Game {
     };
 
     isOnObject() {
-        //return false;
         for (let i = 0; i < this.allWalls.length; i++) {
             for (let j = 0; j < this.allWalls[i].children.length; j++) {
-                if (this.detectCollisionCubes(this.player, this.allWalls[i].children[j])) {
-                    return true;
-                }
+                if (this.detectCollisionCubes(this.player, this.allWalls[i].children[j])) return true;
             }
         }
         for (let i = 0; i < this.doors.length; i++) {
@@ -440,7 +431,7 @@ class Game {
             this.player.position.set(this.positions.p2.x, this.positions.p2.y, this.positions.p2.z);
         }
 
-        this.Levelone.setCodes(x.code, x.answer);
+        this.Levelone.setCodes(x.code, x.answer, this.side);
         this.Leveltwo.setMap(x.player);
         this.LevelThree.setSide(this.side);
         this.Levelfour.setMirrors(x.mirrorsCorrect);

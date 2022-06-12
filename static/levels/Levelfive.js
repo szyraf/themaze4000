@@ -2,8 +2,11 @@ import Doors from "../Doors.js";
 import DoorOpeningPlate from "../DoorOpeningPlate.js";
 import SuperGate from "../SuperGate.js";
 
+import { FontLoader, Font } from "FontLoader";
+import { TextGeometry } from "TextGeometry";
 class Levelfive {
     constructor(positions, scene, clickable, socket, doors, objects) {
+        this.timer;
         this.doors1 = new Doors(
             positions.levelfive.doors1.x,
             positions.levelfive.doors1.y,
@@ -46,6 +49,21 @@ class Levelfive {
         socket.on("openLevelFiveDoors", (x) => {
             this.doors1.open();
             this.doors2.open();
+            const loader = new FontLoader();
+            loader.load("https://threejs.org/examples/fonts/helvetiker_regular.typeface.json", (font) => {
+                const material2 = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+                const geometry2 = new TextGeometry(x, {
+                    font: font,
+                    size: 10,
+                    height: 1,
+                    curveSegments: 12,
+                });
+
+                this.timer = new THREE.Mesh(geometry2, material2);
+                this.timer.position.set(277, 10, 0);
+                this.timer.rotation.y = Math.PI;
+                scene.add(this.timer);
+            });
         });
 
         let superGates = [];
