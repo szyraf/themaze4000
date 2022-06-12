@@ -17,10 +17,8 @@ class SuperGate extends Gate {
                 this.open();
             }
         });
-        
     }
     open() {
-        //this.material.visible = false;
         this.position.y = 27.5;
         this.geometry.scale(1, 1/6, 1)
         this.isOpen = true;
