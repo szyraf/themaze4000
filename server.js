@@ -8,7 +8,6 @@ const server = http.createServer(app);
 const { Server } = require("socket.io");
 const io = new Server(server);
 const Datastore = require("nedb");
-const { text } = require("express");
 const base = new Datastore({
     filename: "kolekcja.db",
     autoload: true,
@@ -147,6 +146,26 @@ io.on("connection", (socket) => {
                     base.findOne({ name: "users" }, function (err2, doc2) {
                         let obj = { players: doc2.players, time: text };
                         winners.push(obj);
+                        let tab = winners.map((el) => {
+                            let m = el.time.split(":")[0];
+                            let s = el.time.split(":")[1];
+                            return m * 60 + s * 1;
+                        });
+                        tab.sort((a, b) => {
+                            return a - b;
+                        });
+                        min = Math.floor(tab[0] / 60);
+                        remSec = tab[0] % 60;
+
+                        if (remSec < 10) {
+                            remSec = "0" + remSec;
+                        }
+                        if (min < 10) {
+                            min = "0" + min;
+                        }
+                        text = min + ":" + remSec;
+                        io.emit("showHighScore", text);
+                        console.log(tab);
                         base.update({ name: "winners" }, { $set: { plays: winners } }, function (err3, newDoc) {});
                     });
                 });

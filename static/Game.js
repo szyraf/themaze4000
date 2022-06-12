@@ -391,6 +391,8 @@ class Game {
     };
 
     isOnObject() {
+        return false;
+
         for (let i = 0; i < this.allWalls.length; i++) {
             for (let j = 0; j < this.allWalls[i].children.length; j++) {
                 if (this.detectCollisionCubes(this.player, this.allWalls[i].children[j])) return true;
@@ -593,11 +595,10 @@ class Game {
                 intersections[0].object.onTouch();
             }
 
-            let isOn = this.isOnBetterPlate()
+            let isOn = this.isOnBetterPlate();
             if (isOn !== false) {
                 this.gatesToClose = this.betterPlates[isOn].onTouch();
-            } 
-            else {
+            } else {
                 if (this.gatesToClose != undefined) {
                     this.socket.emit("closeGates", this.gatesToClose);
                     this.gatesToClose = undefined;

@@ -61,13 +61,37 @@ class Levelfive {
                 });
 
                 this.timer = new THREE.Mesh(geometry2, material2);
-                this.timer.position.set(277, 10, 0);
+                this.timer.position.set(
+                    positions.levelfive.clock.x,
+                    positions.levelfive.clock.y,
+                    positions.levelfive.clock.z
+                );
                 this.timer.rotation.y = Math.PI;
                 scene.add(this.timer);
             });
         });
+        socket.on("showHighScore", (x) => {
+            const loader = new FontLoader();
+            loader.load("https://threejs.org/examples/fonts/helvetiker_regular.typeface.json", (font) => {
+                const material2 = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+                const geometry2 = new TextGeometry("High Score: " + x, {
+                    font: font,
+                    size: 3,
+                    height: 1,
+                    curveSegments: 12,
+                });
 
-        let superGates = [];
+                this.high = new THREE.Mesh(geometry2, material2);
+                this.high.position.set(
+                    positions.levelfive.clock.x,
+                    positions.levelfive.clock.y - 5,
+                    positions.levelfive.clock.z
+                );
+                this.high.rotation.y = Math.PI;
+                scene.add(this.high);
+            });
+        });
+
         let gatesPositions = positions.levelfive.gates;
 
         gatesPositions.forEach((tab, i) => {
