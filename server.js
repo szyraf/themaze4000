@@ -13,6 +13,7 @@ const base = new Datastore({
     autoload: true,
 });
 let countDown;
+let secs = "";
 
 app.get("/", function (req, res) {
     res.sendFile(path.join(__dirname + "/static/index.html"));
@@ -124,7 +125,7 @@ io.on("connection", (socket) => {
             open++;
             console.log(open);
             if (open == 2) {
-                io.emit("openLevelFiveDoors");
+                io.emit("openLevelFiveDoors", secs);
                 clearInterval(countDown);
             } else {
                 base.update({ name: "levelFiveDoors" }, { $set: { open: open } }, function (err, newDoc) {});
@@ -205,6 +206,7 @@ function startCountdown() {
         if (min < 10) {
             min = "0" + min;
         }
+        secs = min + ":" + remSec;
         io.emit("clock", min + ":" + remSec);
         if (sec > 0) {
             sec = sec - 1;

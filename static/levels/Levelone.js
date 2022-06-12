@@ -46,7 +46,7 @@ class Levelone {
                 curveSegments: 12,
             });
 
-            const geometry5 = new TextGeometry("Hint: 2 111 3 11 => 12 31 13 21", {
+            const geometry5 = new TextGeometry("Hint: 2 111 33 1 => 12 31 23 11", {
                 font: font,
                 size: 5,
                 height: 1,
@@ -134,9 +134,11 @@ class Levelone {
             }
         });
     }
-    setCodes(code, answer) {
+    setCodes(code, answer, side) {
         this.code = code;
         this.answer = answer;
+        let x = +30;
+        if (side == 2) x = -40;
         this.loader.load("https://threejs.org/examples/fonts/helvetiker_regular.typeface.json", (font) => {
             const material2 = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
             const geometry2 = new TextGeometry(this.code + " = ?", {
@@ -147,7 +149,7 @@ class Levelone {
             });
 
             this.codeText = new THREE.Mesh(geometry2, material2);
-            this.codeText.position.set(this.codePos.x, this.codePos.y, this.codePos.z);
+            this.codeText.position.set(this.codePos.x, this.codePos.y, this.codePos.z + x);
             this.codeText.rotation.y = (3 * Math.PI) / 2;
             this.scene.add(this.codeText);
         });
