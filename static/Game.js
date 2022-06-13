@@ -271,7 +271,8 @@ class Game {
         this.mouseVector.x = (window.innerWidth / 2 / window.innerWidth) * 2 - 1;
         this.mouseVector.y = -(window.innerHeight / 2 / window.innerHeight) * 2 + 1;
         this.raycasterForMouse.setFromCamera(this.mouseVector, this.camera);
-        const intersects = this.raycasterForMouse.intersectObjects([...this.clickable, ...this.allWalls[8].children]);
+        const intersects = this.raycasterForMouse.intersectObjects([...this.clickable, ...this.allWalls[8].children,
+            ...this.allWalls[5].children,]);
         if (intersects.length > 0 && this.clickable.indexOf(intersects[0].object) > -1) {
             if (intersects[0].distance < 10) {
                 this.canClick = true;
