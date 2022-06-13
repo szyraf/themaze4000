@@ -51,6 +51,9 @@ class Ui {
         document.getElementById("over").addEventListener("click", function () {
             window.location.reload();
         });
+         document.getElementById("loginScreen").addEventListener('cancel', (event) => {
+            event.preventDefault();
+        });
     }
     static killModal() {
         document.getElementById("loginScreen").close();
