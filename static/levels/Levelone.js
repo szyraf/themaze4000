@@ -67,7 +67,7 @@ class Levelone {
             this.hint.position.set(positions.levelone.hint.x, positions.levelone.hint.y, positions.levelone.hint.z);
             this.hint.rotation.x = Math.PI / 2;
             this.hint.rotation.z = (3 * Math.PI) / 2;
-            this.hint.scale.z = 0.05;
+            this.hint.scale.z = 0.02;
             scene.add(this.hint);
             scene.add(this.lookandsay);
         });
