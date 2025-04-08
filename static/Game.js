@@ -447,6 +447,7 @@ class Game {
             });
 
             let nick = new THREE.Mesh(geometry, material);
+            nick.scale.z = 0.01;
             this.nick.add(nick);
             nick.position.set(-x[i].length / 2, 0, -0.5);
             this.scene.add(this.nick);
