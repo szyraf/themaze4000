@@ -66,6 +66,7 @@ class Levelfive {
                     positions.levelfive.clock.y,
                     positions.levelfive.clock.z
                 );
+                this.timer.scale.z = 0.05;
                 this.timer.rotation.y = Math.PI;
                 scene.add(this.timer);
             });
@@ -82,6 +83,7 @@ class Levelfive {
                 });
 
                 this.high = new THREE.Mesh(geometry2, material2);
+                this.high.scale.z = 0.05;
                 this.high.position.set(
                     positions.levelfive.clock.x,
                     positions.levelfive.clock.y - 5,

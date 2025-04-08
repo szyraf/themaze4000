@@ -59,12 +59,15 @@ class Levelone {
                 positions.levelone.looksay.y,
                 positions.levelone.looksay.z
             );
+            this.lookandsay.scale.z = 0.05;
+
             this.lookandsay.rotation.y = (3 * Math.PI) / 2;
             this.lookandsay.name = "look";
             this.hint = new THREE.Mesh(geometry5, material2);
             this.hint.position.set(positions.levelone.hint.x, positions.levelone.hint.y, positions.levelone.hint.z);
             this.hint.rotation.x = Math.PI / 2;
             this.hint.rotation.z = (3 * Math.PI) / 2;
+            this.hint.scale.z = 0.05;
             scene.add(this.hint);
             scene.add(this.lookandsay);
         });
@@ -149,6 +152,7 @@ class Levelone {
             });
 
             this.codeText = new THREE.Mesh(geometry2, material2);
+            this.codeText.scale.z = 0.02;
             this.codeText.position.set(this.codePos.x, this.codePos.y, this.codePos.z + x);
             this.codeText.rotation.y = (3 * Math.PI) / 2;
             this.scene.add(this.codeText);
