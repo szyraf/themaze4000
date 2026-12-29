@@ -42,14 +42,14 @@ class Levelone {
             const geometry4 = new TextGeometry("Look and say", {
                 font: font,
                 size: 5,
-                height: 1,
+                height: 8,
                 curveSegments: 12,
             });
 
             const geometry5 = new TextGeometry("Hint: 2 111 33 1 => 12 31 23 11", {
                 font: font,
                 size: 5,
-                height: 1,
+                height: 8,
                 curveSegments: 12,
             });
 
@@ -147,7 +147,7 @@ class Levelone {
             const geometry2 = new TextGeometry(this.code + " = ?", {
                 font: font,
                 size: 5,
-                height: 1,
+                height: 8,
                 curveSegments: 12,
             });
 
